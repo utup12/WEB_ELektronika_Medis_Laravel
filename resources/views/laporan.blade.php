@@ -2,7 +2,7 @@
 <section class="page-hero">
     <p class="eyebrow">Pengumpulan laporan</p>
     <h1>Unggah Laporan Praktikum</h1>
-    <p>Unggah PDF (Maksimum 10 MB) ke folder Google Drive dosen lalu kirim tautannya di sini agar masuk ke antrean koreksi dosen.</p>
+    <p>Unggah berkas PDF laporan (maksimum 10 MB) langsung di halaman ini agar masuk ke antrean koreksi dosen.</p>
 </section>
 
 <section class="page-content">
@@ -98,5 +98,5 @@
         </table>
     </section>
 </section>
-<script defer src="{{ asset('js/report-upload-r2.js') }}"></script>
+<script defer src="/js/report-upload-r2.js"></script>
 </x-layouts.platform>

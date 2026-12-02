@@ -88,3 +88,18 @@ test('AI preview page uses same-origin asset URLs and navigation', function () {
         ->assertSee('action="/asisten-ai/chat"', false)
         ->assertDontSee('href="https://unrelated-production.example.test', false);
 });
+
+test('asisten AI includes KaTeX and Markdown table rendering support and valid SpO2 formula', function () {
+    $this->get('/asisten-ai')
+        ->assertOk()
+        ->assertSee('katex.min.css', false)
+        ->assertSee('renderMarkdownTable', false);
+
+    $response = $this->postJson(route('asisten-ai.chat'), [
+        'message' => 'Jelaskan prinsip kerja sensor optik PPG dan saturasi oksigen SpO2',
+    ]);
+
+    $response->assertOk();
+    expect($response->json('answer'))
+        ->toContain('\frac{(\text{AC}/\text{DC})_{\text{Red}}}{(\text{AC}/\text{DC})_{\text{IR}}}');
+});

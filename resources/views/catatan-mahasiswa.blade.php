@@ -1,6 +1,6 @@
 <x-layouts.platform title="Catatan Mahasiswa | Praktik Elektronika Medis">
-<link rel="stylesheet" href="{{ asset('css/paper-notes.css') }}">
-<link rel="stylesheet" href="{{ asset('css/paper-tools.css') }}">
+<link rel="stylesheet" href="/css/paper-notes.css">
+<link rel="stylesheet" href="/css/paper-tools.css">
 <section class="page-hero">
     <p class="eyebrow">Ruang belajar pribadi</p>
     <h1>Catatan Mahasiswa</h1>
@@ -30,5 +30,5 @@
         </div>
     </div>
 </section>
-<script src="{{ asset('js/student-notes.js') }}"></script>
+<script src="/js/student-notes.js"></script>
 </x-layouts.platform>

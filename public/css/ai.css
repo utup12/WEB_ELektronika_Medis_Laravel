@@ -410,3 +410,120 @@
         margin: 0 16px;
     }
 }
+
+.ai-table-scroll {
+    width: 100%;
+    max-width: 100%;
+    margin: 10px 0;
+    overflow-x: auto;
+    border: 1px solid #cfe0e3;
+    border-radius: 10px;
+    background: #fff;
+    white-space: normal;
+}
+
+.ai-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    line-height: 1.45;
+}
+
+.ai-table th,
+.ai-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e3eef0;
+    text-align: left;
+    vertical-align: top;
+}
+
+.ai-table th {
+    background: #edf6f8;
+    color: #0c3554;
+    font-weight: 700;
+}
+
+.ai-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.message-bubble .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: 8px 0;
+    padding: 6px 0;
+    white-space: normal;
+}
+
+.message-bubble .katex {
+    font-size: 1.02em;
+}
+
+body.dark-mode .ai-chat-page {
+    background: linear-gradient(135deg, #091017, #0d1620);
+}
+
+body.dark-mode .ai-chat-shell {
+    background: #101822;
+    border-color: #253646;
+}
+
+body.dark-mode .ai-chat-head,
+body.dark-mode .ai-source-scope,
+body.dark-mode .ai-memory-bar {
+    background: #121c27;
+    border-color: #253646;
+    color: #c8dae4;
+}
+
+body.dark-mode .ai-source-scope a,
+body.dark-mode .ai-reset-btn {
+    background: #172534;
+    border-color: #30475c;
+    color: #8ce7dc;
+}
+
+body.dark-mode .chat-stream {
+    background: #0e151e;
+}
+
+body.dark-mode .message-bubble {
+    background: #15212e;
+    border-color: #283a4d;
+    color: #e4eff5;
+}
+
+body.dark-mode .user-message .message-bubble {
+    background: #14507a;
+    color: #ffffff;
+}
+
+body.dark-mode .ai-table-scroll {
+    background: #111c27;
+    border-color: #2a3d50;
+}
+
+body.dark-mode .ai-table th {
+    background: #172736;
+    color: #8ce7dc;
+}
+
+body.dark-mode .ai-table th,
+body.dark-mode .ai-table td {
+    border-color: #253646;
+}
+
+body.dark-mode .chat-composer {
+    background: #14202c;
+    border-color: #2c4054;
+}
+
+body.dark-mode .chat-composer textarea {
+    color: #eef6f8;
+}
+
+body.dark-mode .suggestion {
+    background: #152330;
+    border-color: #2e485a;
+    color: #7ee3d7;
+}

@@ -9,7 +9,9 @@
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/identity.css">
     <link rel="stylesheet" href="/css/ai.css">
-<link rel="stylesheet" href="/css/a11y.css">
+    <link rel="stylesheet" href="/css/a11y.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 </head>
 <body><a class="skip-link" href="#main-content">Lewati ke konten utama</a>
     <header class="site-header">
@@ -29,11 +31,25 @@
                 <a href="{{ route('home', [], false) }}">Beranda</a>
                 <a href="{{ route('materi', [], false) }}">Materi</a>
                 <a href="{{ route('praktikum', [], false) }}">Praktikum</a>
+                <a href="{{ route('monitor-trainer', [], false) }}">Monitor Heart Rate (BLE)</a>
                 <a href="{{ route('evaluasi', [], false) }}">Evaluasi</a>
                 <a href="{{ route('laporan', [], false) }}">Unggah Laporan</a>
                 <a class="active" href="{{ route('asisten-ai', [], false) }}">Asisten AI</a>
                 <a href="{{ route('profil-dosen', [], false) }}">Profil Dosen</a>
+                @auth
+                    @if(auth()->user()->isLecturer())
+                        <a href="{{ route('dosen.dashboard', [], false) }}">Dashboard Dosen</a>
+                    @else
+                        <a href="{{ route('student.progress', [], false) }}">Progres Saya</a>
+                        <a href="{{ route('student.notes', [], false) }}">Catatan</a>
+                    @endif
+                @endauth
             </nav>
+            @auth
+                <form class="logout-form" method="POST" action="{{ route('keluar', [], false) }}">@csrf<button type="submit">Keluar</button></form>
+            @else
+                <a class="header-login" href="{{ route('masuk', [], false) }}">Masuk</a>
+            @endauth
         </div>
     </header>
 
@@ -182,17 +198,101 @@ Halo! Saya Asisten Akademik Praktik Elektronika Medis. Saya siap membantu Anda m
                 .replace(/'/g, '&#039;');
         }
 
-        function formatSafeMarkdown(text) {
-            let safe = escapeHtml(text);
+        function renderMathFragment(expr, displayMode) {
+            if (window.katex && typeof window.katex.renderToString === 'function') {
+                return window.katex.renderToString(expr.trim(), {
+                    displayMode,
+                    throwOnError: false,
+                    strict: false,
+                });
+            }
+
+            return displayMode
+                ? `<div class="ai-math-fallback"><code>${escapeHtml(expr.trim())}</code></div>`
+                : `<code>${escapeHtml(expr.trim())}</code>`;
+        }
+
+        function formatInlineMarkdown(text) {
+            const mathTokens = [];
+            const withTokens = String(text)
+                .replace(/\\\[([\s\S]+?)\\\]/g, (_, expr) => {
+                    const idx = mathTokens.push(renderMathFragment(expr, true)) - 1;
+                    return `\u0000MATH${idx}\u0000`;
+                })
+                .replace(/\\\(([\s\S]+?)\\\)/g, (_, expr) => {
+                    const idx = mathTokens.push(renderMathFragment(expr, false)) - 1;
+                    return `\u0000MATH${idx}\u0000`;
+                });
+
+            let safe = escapeHtml(withTokens);
+            safe = safe.replace(/&lt;br\s*\/?&gt;/gi, '<br>');
             safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
             safe = safe.replace(/`([^`]+)`/g, '<code>$1</code>');
             safe = safe.replace(/(^|\s)\*([^*\n]+)\*(?=\s|[.,!?:;]|$)/g, '$1<em>$2</em>');
-            return safe;
+
+            return safe.replace(/\u0000MATH(\d+)\u0000/g, (_, idx) => mathTokens[Number(idx)] ?? '');
         }
 
-        document.querySelectorAll('[data-raw-markdown]').forEach((el) => {
-            el.innerHTML = formatSafeMarkdown(el.dataset.rawMarkdown ?? el.textContent ?? '');
-        });
+        function renderMarkdownTable(lines) {
+            const parseRow = (line) => line
+                .trim()
+                .replace(/^\|/, '')
+                .replace(/\|$/, '')
+                .split('|')
+                .map((cell) => cell.trim());
+
+            const headers = parseRow(lines[0]);
+            const rows = lines.slice(2).map(parseRow);
+            const thead = `<thead><tr>${headers.map((cell) => `<th>${formatInlineMarkdown(cell)}</th>`).join('')}</tr></thead>`;
+            const tbody = `<tbody>${rows.map((row) => `<tr>${headers.map((_, idx) => `<td>${formatInlineMarkdown(row[idx] ?? '')}</td>`).join('')}</tr>`).join('')}</tbody>`;
+
+            return `<div class="ai-table-scroll"><table class="ai-table">${thead}${tbody}</table></div>`;
+        }
+
+        function formatSafeMarkdown(text) {
+            const lines = String(text).split('\n');
+            const blocks = [];
+            let i = 0;
+
+            while (i < lines.length) {
+                const isTableHeader = lines[i].trim().startsWith('|') &&
+                    i + 1 < lines.length &&
+                    /^\s*\|[\s:|-]+\|\s*$/.test(lines[i + 1]);
+
+                if (isTableHeader) {
+                    const tableLines = [lines[i], lines[i + 1]];
+                    i += 2;
+                    while (i < lines.length && lines[i].trim().startsWith('|')) {
+                        tableLines.push(lines[i]);
+                        i += 1;
+                    }
+                    blocks.push(renderMarkdownTable(tableLines));
+                    continue;
+                }
+
+                const textLines = [];
+                while (
+                    i < lines.length &&
+                    !(lines[i].trim().startsWith('|') && i + 1 < lines.length && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i + 1]))
+                ) {
+                    textLines.push(lines[i]);
+                    i += 1;
+                }
+                blocks.push(formatInlineMarkdown(textLines.join('\n')));
+            }
+
+            return blocks.join('\n');
+        }
+
+        function renderSavedMarkdown() {
+            document.querySelectorAll('[data-raw-markdown]').forEach((el) => {
+                el.innerHTML = formatSafeMarkdown(el.dataset.rawMarkdown ?? el.textContent ?? '');
+            });
+        }
+
+        renderSavedMarkdown();
+        window.addEventListener('DOMContentLoaded', renderSavedMarkdown);
+        window.addEventListener('load', renderSavedMarkdown);
 
         function scrollToLatestMessage() {
             chatStream.scrollTop = chatStream.scrollHeight;

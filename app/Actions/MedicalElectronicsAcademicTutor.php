@@ -56,7 +56,7 @@ class MedicalElectronicsAcademicTutor
                     ."Oksimetri pulsa menggunakan dua panjang gelombang cahaya spesifik:\n"
                     ."- **Cahaya Merah (Red ~660 nm):** Diserap lebih kuat oleh deoksihemoglobin (Hb tereduksi).\n"
                     ."- **Cahaya Inframerah (IR ~940 nm):** Diserap lebih kuat oleh oksihemoglobin (\\(\\text{HbO}_2\\)).\n"
-                    ."Rasio modulasi \\(R = \\frac{(\\text{AC}/\\text{DC})_{\\text{Red}}}{(\\text{AC}/\\text{DC})_{\\text{IR}}\\) dipetakan secara empiris untuk menghitung persentase \\(\\text{SpO}_2\\).\n\n"
+                    ."Rasio modulasi \\(R = \\frac{(\\text{AC}/\\text{DC})_{\\text{Red}}}{(\\text{AC}/\\text{DC})_{\\text{IR}}}\\) dipetakan secara empiris untuk menghitung persentase \\(\\text{SpO}_2\\).\n\n"
                     ."4. **Sumber Gangguan (Artefak) dalam Praktikum:**\n"
                     ."- **Motion Artifact:** Pergeseran relatif elektroda/sensor terhadap kulit mendistorsi sinyal AC.\n"
                     ."- **Ambient Light:** Cahaya lampu ruangan (50/100 Hz dari neon/LED) dapat bocor ke fotodioda bila pelindung optik kurang rapat.\n"

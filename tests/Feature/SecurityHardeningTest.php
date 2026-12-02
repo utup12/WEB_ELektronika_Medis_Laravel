@@ -48,8 +48,11 @@ test('login is rate limited per account name and ip', function () {
 test('a lecturer logging in through the student form is signed out and the session is reset', function () {
     $lecturer = User::factory()->create(['name' => 'dosen uji', 'role' => 'lecturer', 'password' => 'rahasia-panjang-123']);
 
-    $this->post(route('masuk.store'), ['name' => $lecturer->name, 'password' => 'rahasia-panjang-123', 'role' => 'student'])
-        ->assertSessionHasErrors('email');
+    $this->from(route('masuk.role', 'student'))
+        ->followingRedirects()
+        ->post(route('masuk.store'), ['name' => $lecturer->name, 'password' => 'rahasia-panjang-123', 'role' => 'student'])
+        ->assertOk()
+        ->assertSee('Akun ini tidak sesuai dengan jenis akses yang dipilih.');
 
     $this->assertGuest();
 });

@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>{{ $module['title'] }} | Jobsheet Elektronika Medis</title><link rel="stylesheet" href="{{ asset('css/styles.css') }}"><link rel="stylesheet" href="{{ asset('css/identity.css') }}"><link rel="stylesheet" href="{{ asset('css/pages.css') }}"><link rel="stylesheet" href="{{ asset('css/jobsheet-learning.css') }}"><link rel="stylesheet" href="/css/a11y.css"></head>
-<body><a class="skip-link" href="#main-content">Lewati ke konten utama</a><header class="site-header"><div class="identity-bar"><a class="uny-seal" href="{{ route('home') }}"><span><img src="{{ asset('assets/logo-uny-reference.png') }}" alt="Lambang UNY"></span></a><div class="institution-name"><strong>Universitas Negeri Yogyakarta</strong><span>Fakultas Teknik · Program Studi Pendidikan Teknik Elektronika</span></div></div><div class="platform-bar"><a class="course-brand" href="{{ route('home') }}">Praktik Elektronika Medis</a><button class="menu-toggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span></button><nav class="main-nav"><a href="{{ route('home') }}">Beranda</a><a href="{{ route('materi') }}">Materi</a><a class="active" href="{{ route('praktikum') }}">Praktikum</a><a href="{{ route('evaluasi') }}">Evaluasi</a><a href="{{ route('laporan') }}">Unggah Laporan</a><a href="{{ route('asisten-ai') }}">Asisten AI</a></nav></div></header>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>{{ $module['title'] }} | Jobsheet Elektronika Medis</title><link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/identity.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/jobsheet-learning.css"><link rel="stylesheet" href="/css/a11y.css"></head>
+<body><a class="skip-link" href="#main-content">Lewati ke konten utama</a><header class="site-header"><div class="identity-bar"><a class="uny-seal" href="{{ route('home', [], false) }}"><span><img src="/assets/logo-uny-reference.png" alt="Lambang UNY"></span></a><div class="institution-name"><strong>Universitas Negeri Yogyakarta</strong><span>Fakultas Teknik · Program Studi Pendidikan Teknik Elektronika</span></div></div><div class="platform-bar"><a class="course-brand" href="{{ route('home', [], false) }}">Praktik Elektronika Medis</a><button class="menu-toggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span></button><nav class="main-nav"><a href="{{ route('home', [], false) }}">Beranda</a><a href="{{ route('materi', [], false) }}">Materi</a><a class="active" href="{{ route('praktikum', [], false) }}">Praktikum</a><a href="{{ route('monitor-trainer', [], false) }}">Monitor Heart Rate (BLE)</a><a href="{{ route('evaluasi', [], false) }}">Evaluasi</a><a href="{{ route('laporan', [], false) }}">Unggah Laporan</a><a href="{{ route('asisten-ai', [], false) }}">Asisten AI</a><a href="{{ route('profil-dosen', [], false) }}">Profil Dosen</a>@auth @if(auth()->user()->isLecturer())<a href="{{ route('dosen.dashboard', [], false) }}">Dashboard Dosen</a>@else<a href="{{ route('student.progress', [], false) }}">Progres Saya</a><a href="{{ route('student.notes', [], false) }}">Catatan</a>@endif @endauth</nav>@auth<form class="logout-form" method="POST" action="{{ route('keluar', [], false) }}">@csrf<button type="submit">Keluar</button></form>@else<a class="header-login" href="{{ route('masuk', [], false) }}">Masuk</a>@endauth</div></header>
 <main id="main-content" tabindex="-1"><section class="page-hero"><p class="eyebrow">{{ $edition['year'] }} · {{ $module['group'] }} · Jobsheet {{ $module['number'] ?? '—' }}</p><h1>{{ $module['title'] }}</h1><p>{{ $module['summary'] }}</p></section>
 <section class="page-content"><p style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><a href="{{ route('praktikum') }}#jobsheet">← Kembali ke Praktikum &amp; Jobsheet</a><a class="button outline" href="{{ route('evaluasi') }}?jobsheet={{ $module['slug'] }}#latihan-jobsheet">Latihan 10 Soal Jobsheet Ini →</a></p>
 <div class="ai-boundary"><strong>Referensi sumber sementara</strong>
@@ -211,17 +211,17 @@
 @else
 <p>Konten lengkap untuk modul ini belum tersedia dalam folder sumber.</p>
 @endif
-</section></main><script src="{{ asset('js/script.js') }}"></script>@if(count($activities['tables'] ?? []) > 0 || count($activities['discussion'] ?? []) > 0)<script defer src="{{ asset('js/jobsheet-observations.js') }}"></script>
+</section></main><script src="/js/script.js"></script>@if(count($activities['tables'] ?? []) > 0 || count($activities['discussion'] ?? []) > 0)<script defer src="/js/jobsheet-observations.js"></script>
 @endif
 @if(count($activities['tables'] ?? []) > 0 || count($activities['discussion'] ?? []) > 0)
-<script defer src="{{ asset('js/jobsheet-workspace.js') }}"></script>
+<script defer src="/js/jobsheet-workspace.js"></script>
 @endif
 @if(count($activities['tables'] ?? []) > 0)
-<script defer src="{{ asset('js/jobsheet-data-quality.js') }}"></script>
+<script defer src="/js/jobsheet-data-quality.js"></script>
 @endif
 @if($module['slug'] === 'low-pass-orde-pertama')
-<script defer src="{{ asset('js/jobsheet-frequency-chart.js') }}"></script>
+<script defer src="/js/jobsheet-frequency-chart.js"></script>
 @endif
-@if($edition['id'] === 'panduan-instrumentasi-elektronika-medis-2019' && $module['slug'] === 'penguat-ad620')<script defer src="{{ asset('js/ad620-calculator.js') }}"></script>
+@if($edition['id'] === 'panduan-instrumentasi-elektronika-medis-2019' && $module['slug'] === 'penguat-ad620')<script defer src="/js/ad620-calculator.js"></script>
 @endif
 </body></html>
