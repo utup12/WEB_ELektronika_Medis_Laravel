@@ -13,7 +13,7 @@
 <body><a class="skip-link" href="#main-content">Lewati ke konten utama</a>
     <header class="site-header">
         <div class="identity-bar">
-            <a class="uny-seal" href="{{ route('home', [], false) }}">
+            <a class="uny-seal" href="{{ route('home') }}">
                 <span><img src="/assets/logo-uny-reference.png" alt="Lambang Universitas Negeri Yogyakarta"></span>
             </a>
             <div class="institution-name">
@@ -22,30 +22,30 @@
             </div>
         </div>
         <div class="platform-bar">
-            <a class="course-brand" href="{{ route('home', [], false) }}">Praktik Elektronika Medis</a>
+            <a class="course-brand" href="{{ route('home') }}">Praktik Elektronika Medis</a>
             <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span></button>
             <nav class="main-nav" aria-label="Navigasi utama">
-                <a href="{{ route('home', [], false) }}">Beranda</a>
-                <a href="{{ route('materi', [], false) }}">Materi</a>
-                <a class="active" href="{{ route('praktikum', [], false) }}">Praktikum</a>
-                <a href="{{ route('monitor-trainer', [], false) }}">Monitor Heart Rate (BLE)</a>
-                <a href="{{ route('evaluasi', [], false) }}">Evaluasi</a>
-                <a href="{{ route('laporan', [], false) }}">Unggah Laporan</a>
-                <a href="{{ route('asisten-ai', [], false) }}">Asisten AI</a>
-                <a href="{{ route('profil-dosen', [], false) }}">Profil Dosen</a>
+                <a href="{{ route('home') }}">Beranda</a>
+                <a href="{{ route('materi') }}">Materi</a>
+                <a class="active" href="{{ route('praktikum') }}">Praktikum</a>
+                <a href="{{ route('monitor-trainer') }}">Monitor Heart Rate (BLE)</a>
+                <a href="{{ route('evaluasi') }}">Evaluasi</a>
+                <a href="{{ route('laporan') }}">Unggah Laporan</a>
+                <a href="{{ route('asisten-ai') }}">Asisten AI</a>
+                <a href="{{ route('profil-dosen') }}">Profil Dosen</a>
                 @auth
                     @if(auth()->user()->isLecturer())
-                        <a href="{{ route('dosen.dashboard', [], false) }}">Dashboard Dosen</a>
+                        <a href="{{ route('dosen.dashboard') }}">Dashboard Dosen</a>
                     @else
-                        <a href="{{ route('student.progress', [], false) }}">Progres Saya</a>
-                        <a href="{{ route('student.notes', [], false) }}">Catatan</a>
+                        <a href="{{ route('student.progress') }}">Progres Saya</a>
+                        <a href="{{ route('student.notes') }}">Catatan</a>
                     @endif
                 @endauth
             </nav>
             @auth
-                <form class="logout-form" method="POST" action="{{ route('keluar', [], false) }}">@csrf<button type="submit">Keluar</button></form>
+                <form class="logout-form" method="POST" action="{{ route('keluar') }}">@csrf<button type="submit">Keluar</button></form>
             @else
-                <a class="header-login" href="{{ route('masuk', [], false) }}">Masuk</a>
+                <a class="header-login" href="{{ route('masuk') }}">Masuk</a>
             @endauth
         </div>
     </header>
