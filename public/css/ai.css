@@ -224,17 +224,20 @@
 
 .chat-stream {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
     gap: 24px;
     padding: clamp(22px, 4vw, 38px);
     overflow-y: auto;
+    overflow-x: hidden;
     background: linear-gradient(#fff, #fcfefe);
 }
 .chat-message {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    max-width: 82%;
+    min-width: 0;
+    max-width: min(82%, 100%);
 }
 .message-avatar {
     width: 32px;
@@ -246,6 +249,7 @@
 }
 .message-content {
     min-width: 0;
+    max-width: 100%;
 }
 .message-author {
     margin: 1px 0 6px;
