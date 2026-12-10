@@ -19,5 +19,14 @@ class ProductionUserSeeder extends Seeder
                 [...$lecturer, 'password' => Hash::make('admin123'), 'role' => 'lecturer'],
             );
         }
+
+        User::query()->firstOrCreate(
+            ['name' => 'Mahasiswa Demo'],
+            [
+                'email' => 'mahasiswa.demo@student.uny.ac.id',
+                'password' => Hash::make('mahasiswa123'),
+                'role' => 'student',
+            ],
+        );
     }
 }
