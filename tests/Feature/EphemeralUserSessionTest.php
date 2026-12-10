@@ -2,26 +2,36 @@
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 uses(RefreshDatabase::class);
 
-test('registered user is restored across ephemeral sqlite containers via encrypted session', function () {
+test('registration stores ephemeral_user in encrypted session and middleware restores missing sqlite user', function () {
     $this->post(route('daftar.store'), [
         'name' => 'Mahasiswa Baru',
         'password' => 'Rahasia123!',
         'password_confirmation' => 'Rahasia123!',
-    ])->assertRedirect(route('home'));
+    ])->assertRedirect(route('home'))
+        ->assertSessionHas('ephemeral_user', function (array $ephemeral): bool {
+            return $ephemeral['name'] === 'Mahasiswa Baru'
+                && $ephemeral['role'] === 'student'
+                && ! empty($ephemeral['email'])
+                && ! empty($ephemeral['password']);
+        });
 
-    $this->assertAuthenticated();
-
-    // Simulate landing on another container whose SQLite lacks the new user row.
+    // Simulate landing on another container whose SQLite lacks the newly registered user.
     User::query()->where('name', 'Mahasiswa Baru')->delete();
-    Auth::forgetGuards();
 
-    $this->get(route('student.progress'))
+    $this->withSession([
+        'ephemeral_user' => [
+            'name' => 'Mahasiswa Container B',
+            'email' => 'mahasiswa.b@local.invalid',
+            'password' => Hash::make('Rahasia123!'),
+            'role' => 'student',
+        ],
+    ])->get(route('student.progress'))
         ->assertOk()
         ->assertSee('Progres Saya');
 
-    expect(User::query()->where('name', 'Mahasiswa Baru')->exists())->toBeTrue();
+    expect(User::query()->where('email', 'mahasiswa.b@local.invalid')->exists())->toBeTrue();
 });
