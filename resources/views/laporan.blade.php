@@ -77,7 +77,10 @@
     </div>
 
     <section class="lecturer-section">
-        <h2>Riwayat laporan saya</h2>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <h2 style="margin:0">Riwayat laporan saya</h2>
+            <button type="button" class="button outline no-print" onclick="window.print()">Cetak / Simpan PDF</button>
+        </div>
         <table class="review-table">
             <thead>
                 <tr><th>Modul</th><th>Berkas / Tautan</th><th>Status</th><th>Nilai</th><th>Umpan balik</th></tr>

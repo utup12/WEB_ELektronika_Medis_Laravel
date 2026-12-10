@@ -95,7 +95,7 @@ if (trainerHeader) {
     const simulatorPanel = document.querySelector('.simulator-panel');
 
     if (heartbeatValue && heartbeatStatus && pulseWrap && simulatorPanel) {
-        const baseHeartRate = 72;
+        let baseHeartRate = 72;
         const minHeartRate = 30;
         const maxHeartRate = 240;
         let bluetoothDevice;
@@ -110,17 +110,59 @@ if (trainerHeader) {
             'Hubungkan sensor detak jantung melalui Bluetooth',
         );
 
+        const fullscreenButton = document.createElement('button');
+        fullscreenButton.className = 'trainer-preset-btn';
+        fullscreenButton.type = 'button';
+        fullscreenButton.textContent = 'Fullscreen Presentasi';
+
+        const presetBar = document.createElement('div');
+        presetBar.className = 'trainer-preset-bar no-print';
+        const presets = [
+            { label: 'Istirahat (~72 BPM)', bpm: 72 },
+            { label: 'Aktivitas Ringan (~98 BPM)', bpm: 98 },
+            { label: 'Olahraga (~128 BPM)', bpm: 128 },
+        ];
+        presets.forEach((preset, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `trainer-preset-btn${idx === 0 ? ' is-active' : ''}`;
+            btn.textContent = preset.label;
+            btn.addEventListener('click', () => {
+                baseHeartRate = preset.bpm;
+                presetBar
+                    .querySelectorAll('.trainer-preset-btn')
+                    .forEach((el) => el.classList.remove('is-active'));
+                btn.classList.add('is-active');
+                if (!bluetoothDevice?.gatt?.connected) {
+                    simulateHeartRate();
+                }
+            });
+            presetBar.appendChild(btn);
+        });
+        presetBar.appendChild(fullscreenButton);
+
+        const trainerScreen = document.querySelector('.trainer-screen');
+        fullscreenButton.addEventListener('click', () => {
+            if (!trainerScreen) return;
+            if (!document.fullscreenElement) {
+                trainerScreen.requestFullscreen?.().catch(() => {});
+            } else {
+                document.exitFullscreen?.().catch(() => {});
+            }
+        });
+
         const connectMessage = document.createElement('p');
         connectMessage.className = 'connect-message';
         connectMessage.setAttribute('role', 'status');
         connectMessage.setAttribute('aria-live', 'polite');
         connectMessage.textContent =
-            'Mode simulasi aktif. Hubungkan sensor BLE untuk membaca BPM nyata.';
+            'Mode simulasi aktif. Pilih preset BPM untuk demo atau hubungkan sensor BLE.';
 
         const connectRow = document.createElement('div');
         connectRow.className = 'trainer-connect-row';
         connectRow.append(connectButton);
         simulatorPanel.prepend(connectMessage);
+        simulatorPanel.prepend(presetBar);
         simulatorPanel.prepend(connectRow);
 
         const setHeartRate = (heartRate) => {

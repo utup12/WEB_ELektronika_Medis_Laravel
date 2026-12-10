@@ -4,13 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Platform pembelajaran untuk mata kuliah Praktik Elektronika Medis, Pendidikan Teknik Elektronika.">
+    <meta name="theme-color" content="#0b2a4a">
+    <meta property="og:title" content="Praktik Elektronika Medis | PTE UNY">
+    <meta property="og:description" content="Platform pembelajaran untuk mata kuliah Praktik Elektronika Medis, Pendidikan Teknik Elektronika UNY.">
+    <meta property="og:image" content="/assets/training-kit-hd.png">
     <title>Praktik Elektronika Medis | PTE UNY</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
+    <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
     <link rel="stylesheet" href="/css/identity.css">
     <link rel="stylesheet" href="/css/hallmark-cobalt.css">
@@ -67,7 +73,7 @@
             @endauth
 
             <div class="header-tools">
-                <a class="course-brand" href="#beranda">Praktik Elektronika Medis</a>
+                <a class="course-brand" href="#beranda"><img class="brand-logo-icon" src="/favicon.svg" alt="" width="24" height="24"><span>Praktik Elektronika Medis</span></a>
 
                 @guest
                     <a class="header-login" href="{{ route('masuk', [], false) }}">Masuk</a>
@@ -89,6 +95,10 @@
         <section class="hm-hero" id="beranda">
             <div class="hm-shell hm-hero-grid">
                 <div class="hm-hero-copy">
+                    <div class="lg-proto-badge">
+                        <span class="lg-proto-dot" aria-hidden="true"></span>
+                        <span>Prototipe Semester 2 · Materi &amp; Jobsheet dalam tahap penyesuaian</span>
+                    </div>
                     <h1>Memahami instrumentasi medis melalui praktik elektronika.</h1>
                     <p class="hm-hero-lede">
                         Ruang belajar digital untuk mempelajari prinsip kerja sensor, pengkondisian sinyal, dan akuisisi data pengukuran secara bertahap.
@@ -119,6 +129,20 @@
                         </div>
                     </div>
                 </div>
+
+                <aside class="lg-hero-ecg-card" aria-label="Pratinjau telemetri sinyal biomedis">
+                    <div class="lg-hero-ecg-head">
+                        <span>Telemetri Biomedis · PPG / ECG</span>
+                        <span class="lg-hero-ecg-bpm"><span>72</span> <small>BPM</small></span>
+                    </div>
+                    <svg class="lg-ecg-svg" viewBox="0 0 320 76" preserveAspectRatio="none" aria-hidden="true">
+                        <path class="lg-ecg-trace" d="M0 44 H42 L52 38 L60 44 H84 L92 48 L100 10 L108 64 L116 36 L124 44 H168 L178 38 L186 44 H210 L218 48 L226 10 L234 64 L242 36 L250 44 H320"/>
+                    </svg>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:#c9e4ff">
+                        <span>Web Bluetooth (0x180D) &amp; Mode Simulasi</span>
+                        <a href="{{ route('monitor-trainer', [], false) }}" style="color:#5df2df;font-weight:700;text-decoration:none">Buka Monitor →</a>
+                    </div>
+                </aside>
             </div>
         </section>
 
@@ -204,10 +228,19 @@
                 @php($homeEdition = $editions[0] ?? null)
                 <div class="hm-jobsheet-grid">
                     @if($homeEdition && !empty($homeEdition['modules']))
+                        @php($cardSvgs = [
+                            '<svg viewBox="0 0 40 24" width="38" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h7l3-4 4 11 4-16 3 9h15"/></svg>',
+                            '<svg viewBox="0 0 40 24" width="38" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="8,4 28,12 8,20"/><path d="M2 9h6M2 15h6M28 12h10"/></svg>',
+                            '<svg viewBox="0 0 40 24" width="38" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c6-12 12-12 16 0s10 12 16 0"/><circle cx="20" cy="12" r="2.5"/></svg>',
+                            '<svg viewBox="0 0 40 24" width="38" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="5" width="20" height="14" rx="3"/><path d="M4 9h6M4 15h6M30 9h6M30 15h6M16 12h8"/></svg>',
+                        ])
                         @foreach($homeEdition['modules'] as $module)
                             <a class="hm-jobsheet-card cut {{ $loop->first ? 'is-lead' : '' }}" href="{{ route('jobsheet.module', [$homeEdition['id'], $module['slug']], false) }}">
                                 <div>
-                                    <span class="hm-jobsheet-num">Jobsheet {{ str_pad((string) ($module['number'] ?? $loop->iteration), 2, '0', STR_PAD_LEFT) }}</span>
+                                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
+                                        <span class="hm-jobsheet-num" style="margin:0">Jobsheet {{ str_pad((string) ($module['number'] ?? $loop->iteration), 2, '0', STR_PAD_LEFT) }}</span>
+                                        <span style="color:#0075a8;opacity:.88" aria-hidden="true">{!! $cardSvgs[($loop->iteration - 1) % count($cardSvgs)] !!}</span>
+                                    </div>
                                     <h3>{{ $module['title'] }}</h3>
                                 </div>
                                 <p>{{ $module['summary'] ?? '' }}</p>

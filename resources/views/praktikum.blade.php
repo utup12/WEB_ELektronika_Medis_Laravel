@@ -33,6 +33,10 @@ html[data-theme='dark'] .simulation-card p{color:#b8cdd6}
 </style>
 
 <section class="page-hero">
+    <div class="lg-proto-badge">
+        <span class="lg-proto-dot" aria-hidden="true"></span>
+        <span>Prototipe Semester 2 · Materi &amp; Jobsheet dalam tahap penyesuaian</span>
+    </div>
     <p class="eyebrow">Panduan, jobsheet &amp; simulasi praktikum</p>
     <h1>Praktikum</h1>
     <p>Ikuti panduan pelaksanaan di bawah ini terlebih dahulu, pilih topik jobsheet untuk menekan tombol mulai praktikum, atau gunakan simulasi sementara Heart Rate Smartwatch.</p>
@@ -67,12 +71,19 @@ html[data-theme='dark'] .simulation-card p{color:#b8cdd6}
                 @foreach (collect($edition['modules'])->groupBy('group') as $group => $modules)
                     <h3>{{ $group }}</h3>
                     <div class="sheet-grid">
+                        @php($sheetSvgs = [
+                            '<svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15h5l2.5-4 3 9 3.5-13 2.5 8H26"/></svg>',
+                            '<svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="7,5 21,14 7,23"/><path d="M2 10h5M2 18h5M21 14h5"/></svg>',
+                            '<svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c4-11 9-11 11 0s7 11 11 0"/><circle cx="14" cy="14" r="2"/></svg>',
+                            '<svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="14" height="14" rx="3"/><path d="M3 11h4M3 17h4M21 11h4M21 17h4M11 14h6"/></svg>',
+                            '<svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16V8"/><path d="M4 16c4 0 6-8 10-8s4 8 8 8"/></svg>',
+                            '<svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="9"/><path d="M14 9v5l3 3"/></svg>',
+                        ])
                         @foreach ($modules as $module)
-                            @php($visuals = ['∿', 'Ω', '⏚', '⌁', '◌', '⟲'])
                             <article class="sheet-card">
                                 <div>
                                     <div class="sheet-card-head">
-                                        <span class="sheet-card-icon" aria-hidden="true">{{ $visuals[($loop->iteration - 1) % count($visuals)] }}</span>
+                                        <span class="sheet-card-icon" aria-hidden="true">{!! $sheetSvgs[($loop->iteration - 1) % count($sheetSvgs)] !!}</span>
                                         <small>Jobsheet {{ $module['number'] ?? $loop->iteration }} · Halaman PDF {{ $module['pdf_page'] ?? '—' }}</small>
                                     </div>
                                     <strong>{{ $module['title'] }}</strong>

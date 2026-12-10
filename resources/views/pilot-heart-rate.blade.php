@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <title>Candidate Pilot Heart Rate / PPG | Praktik Elektronika Medis</title>
+    <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/identity.css">
     <link rel="stylesheet" href="/css/pages.css">
@@ -24,7 +26,7 @@
             </div>
         </div>
         <div class="platform-bar">
-            <a class="course-brand" href="{{ route('home') }}">Praktik Elektronika Medis</a>
+            <a class="course-brand" href="{{ route('home') }}"><img class="brand-logo-icon" src="/favicon.svg" alt="" width="24" height="24"><span>Praktik Elektronika Medis</span></a>
             <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span></button>
             <nav class="main-nav" aria-label="Navigasi utama">
                 <a href="{{ route('home') }}">Beranda</a>

@@ -1,0 +1,23 @@
+{
+    "name": "Praktik Elektronika Medis | UNY",
+    "short_name": "ElkaMedis UNY",
+    "description": "Platform praktikum Elektronika Medis: materi, jobsheet, monitor BLE, asisten AI, evaluasi, dan pelaporan UNY.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0b2a4a",
+    "theme_color": "#0b2a4a",
+    "lang": "id",
+    "icons": [
+        {
+            "src": "/favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/apple-touch-icon.png",
+            "sizes": "180x180",
+            "type": "image/png"
+        }
+    ]
+}

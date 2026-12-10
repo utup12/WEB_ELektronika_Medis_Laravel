@@ -42,7 +42,10 @@
     </section>
 
     <section class="lecturer-section">
-        <h2>Antrean Koreksi Laporan</h2>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <h2 style="margin:0">Antrean Koreksi Laporan</h2>
+            <button type="button" class="button outline no-print" onclick="window.print()">Cetak / Simpan PDF Rekap</button>
+        </div>
         <table class="review-table">
             <thead>
                 <tr><th>Mahasiswa</th><th>Modul</th><th>Berkas / Drive</th><th>Koreksi</th></tr>

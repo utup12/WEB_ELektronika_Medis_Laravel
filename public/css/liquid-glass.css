@@ -533,11 +533,383 @@ body.dark-mode .lg-interactive-glass::after {
     );
 }
 
+/* Synced Brand Logo Badge in Header */
+.course-brand {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+}
+
+.brand-logo-icon {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    border-radius: 7px;
+    box-shadow: 0 2px 8px rgba(4, 34, 78, 0.25);
+}
+
+/* Command Palette Trigger Pill in Header */
+.lg-cmd-trigger {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 13px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.72) !important;
+    background: rgba(255, 255, 255, 0.72) !important;
+    color: #0b3362 !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+    box-shadow:
+        0 6px 16px rgba(6, 36, 80, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+    transition:
+        transform 0.2s var(--lg-spring),
+        background 0.2s ease !important;
+}
+
+.lg-cmd-trigger:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.94) !important;
+}
+
+.lg-cmd-trigger kbd {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(11, 51, 98, 0.1);
+    color: #0b3362;
+    font:
+        600 0.72rem 'JetBrains Mono',
+        monospace;
+}
+
+/* OS Command Palette Modal */
+.lg-cmd-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: grid;
+    place-items: start center;
+    padding: min(12vh, 88px) 16px 24px;
+    background: rgba(5, 22, 46, 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+}
+
+.lg-cmd-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.lg-cmd-dialog {
+    width: min(560px, 100%);
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    background: rgba(244, 250, 255, 0.92);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    box-shadow:
+        0 28px 64px rgba(4, 24, 58, 0.34),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    overflow: hidden;
+    transform: translateY(-10px) scale(0.98);
+    transition: transform 0.22s var(--lg-spring);
+}
+
+.lg-cmd-backdrop.is-open .lg-cmd-dialog {
+    transform: translateY(0) scale(1);
+}
+
+.lg-cmd-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(11, 59, 98, 0.1);
+}
+
+.lg-cmd-input {
+    width: 100%;
+    border: 0 !important;
+    background: transparent !important;
+    font:
+        500 0.98rem 'IBM Plex Sans',
+        sans-serif !important;
+    color: #0b2a4a !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.lg-cmd-list {
+    max-height: 340px;
+    overflow-y: auto;
+    padding: 8px;
+    display: grid;
+    gap: 4px;
+}
+
+.lg-cmd-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #0b2a4a;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: background 0.14s ease;
+}
+
+.lg-cmd-item:hover,
+.lg-cmd-item.is-active {
+    background: rgba(14, 104, 184, 0.14);
+}
+
+.lg-cmd-item small {
+    font-weight: 500;
+    color: #496684;
+    font-size: 0.78rem;
+}
+
+/* Prototype Badge & Hero ECG Widget */
+.lg-proto-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    margin-bottom: 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    background: rgba(255, 250, 232, 0.84);
+    color: #5c4004;
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(8, 36, 72, 0.12);
+}
+
+.lg-proto-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #d98218;
+    box-shadow: 0 0 0 4px rgba(217, 130, 24, 0.22);
+}
+
+.lg-hero-ecg-card {
+    padding: 20px;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: rgba(9, 32, 62, 0.72);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    color: #eaf5ff;
+    box-shadow:
+        0 20px 44px rgba(4, 20, 48, 0.34),
+        inset 0 1px 0 rgba(190, 228, 255, 0.28);
+}
+
+.lg-hero-ecg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #9ed7ff;
+}
+
+.lg-hero-ecg-bpm {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    color: #5df2df;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.05rem;
+}
+
+.lg-ecg-svg {
+    width: 100%;
+    height: 78px;
+    margin: 12px 0 10px;
+    display: block;
+}
+
+.lg-ecg-trace {
+    fill: none;
+    stroke: #4ef0de;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 420;
+    stroke-dashoffset: 420;
+    animation: lgEcgSweep 2.6s linear infinite;
+    filter: drop-shadow(0 0 6px rgba(78, 240, 222, 0.6));
+}
+
+@keyframes lgEcgSweep {
+    0% {
+        stroke-dashoffset: 420;
+    }
+    75% {
+        stroke-dashoffset: 0;
+    }
+    100% {
+        stroke-dashoffset: -420;
+    }
+}
+
+/* Demo Login Quick-Fill Box */
+.lg-demo-box {
+    margin: 14px 0 6px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px dashed rgba(14, 104, 184, 0.38);
+    background: rgba(232, 244, 255, 0.7);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.84rem;
+    color: #133b66;
+}
+
+/* Simulator Preset & Fullscreen Bar */
+.trainer-preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.trainer-preset-btn {
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(114, 200, 255, 0.45);
+    background: rgba(14, 52, 92, 0.62);
+    color: #d9f1ff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background 0.16s ease,
+        transform 0.16s ease;
+}
+
+.trainer-preset-btn:hover,
+.trainer-preset-btn.is-active {
+    background: rgba(24, 152, 184, 0.85);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.trainer-screen:fullscreen {
+    padding: 24px;
+    overflow-y: auto;
+    background: #07192e;
+}
+
+/* Smooth Page Entrance */
+@keyframes lgFadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main#main-content {
+    animation: lgFadeSlideIn 0.32s var(--lg-spring) both;
+}
+
+/* Dark Mode Overrides for New Elements */
+html[data-theme='dark'] .lg-cmd-dialog,
+body.dark-mode .lg-cmd-dialog {
+    background: rgba(12, 28, 48, 0.94);
+    border-color: rgba(102, 168, 236, 0.35);
+}
+
+html[data-theme='dark'] .lg-cmd-input,
+html[data-theme='dark'] .lg-cmd-item,
+body.dark-mode .lg-cmd-input,
+body.dark-mode .lg-cmd-item {
+    color: #e6f2ff !important;
+}
+
+html[data-theme='dark'] .lg-cmd-item small,
+body.dark-mode .lg-cmd-item small {
+    color: #9ab9d8;
+}
+
+html[data-theme='dark'] .lg-demo-box,
+body.dark-mode .lg-demo-box {
+    background: rgba(18, 42, 70, 0.72);
+    border-color: rgba(104, 174, 240, 0.4);
+    color: #dcecff;
+}
+
+@media (max-width: 720px) {
+    .lg-cmd-trigger span.lg-cmd-label,
+    .lg-cmd-trigger kbd {
+        display: none;
+    }
+}
+
 @media print {
     html,
     body,
     * {
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
+        background-image: none !important;
+        animation: none !important;
+    }
+    html,
+    body {
+        background: #fff !important;
+        color: #111 !important;
+    }
+    .site-header,
+    .no-print,
+    .lg-cmd-backdrop,
+    .theme-control,
+    .theme-toggle,
+    .logout-form,
+    .header-login {
+        display: none !important;
+    }
+    .page-hero {
+        background: #fff !important;
+        color: #0b2a4a !important;
+        border-bottom: 2px solid #0b2a4a !important;
+        padding: 12px 0 !important;
+    }
+    .page-hero h1,
+    .page-hero p,
+    .page-hero .eyebrow {
+        color: #0b2a4a !important;
+    }
+    .learning-panel,
+    .review-table,
+    .practice-shell,
+    .content-card {
+        background: #fff !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
     }
 }

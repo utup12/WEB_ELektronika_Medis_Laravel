@@ -41,6 +41,9 @@ html[data-theme='dark'] .practice-score-note{color:#b8cdd6}
     <p class="eyebrow">Evaluasi &amp; latihan mandiri</p>
     <h1>Evaluasi Pembelajaran</h1>
     <p>Kerjakan latihan pilihan ganda per jobsheet (10 soal per modul) untuk mengukur pemahaman secara langsung dengan skor instan, atau simpan pre-lab kesiapan praktikum ke akun Anda.</p>
+    <div style="margin-top:12px" class="no-print">
+        <button type="button" class="button outline" onclick="window.print()">Cetak / Simpan PDF Hasil</button>
+    </div>
 </section>
 
 <section class="page-content">

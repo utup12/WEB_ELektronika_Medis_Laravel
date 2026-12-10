@@ -32,7 +32,10 @@
     </section>
 
     <section class="lecturer-section">
-        <h2>Riwayat presensi</h2>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <h2 style="margin:0">Riwayat presensi</h2>
+            <button type="button" class="button outline no-print" onclick="window.print()">Cetak / Simpan PDF</button>
+        </div>
         <table class="review-table">
             <thead>
                 <tr><th>Modul</th><th>Waktu</th><th>Status</th></tr>
