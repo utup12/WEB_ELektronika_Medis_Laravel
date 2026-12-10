@@ -17,15 +17,22 @@ class RestoreEphemeralUser
 {
     public function handle(Request $request, Closure $next): Response
     {
+        self::restoreIfPresent($request);
+
+        return $next($request);
+    }
+
+    public static function restoreIfPresent(Request $request): void
+    {
         if (config('database.default') !== 'sqlite' || ! $request->hasSession()) {
-            return $next($request);
+            return;
         }
 
         /** @var mixed $ephemeral */
         $ephemeral = $request->session()->get('ephemeral_user');
 
         if (! is_array($ephemeral) || empty($ephemeral['email']) || empty($ephemeral['name']) || empty($ephemeral['password'])) {
-            return $next($request);
+            return;
         }
 
         $currentUser = Auth::user();
@@ -44,7 +51,5 @@ class RestoreEphemeralUser
 
             Auth::login($user);
         }
-
-        return $next($request);
     }
 }
