@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>{{ $module['title'] }} | Jobsheet Elektronika Medis</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/identity.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/jobsheet-learning.css"><link rel="stylesheet" href="/css/a11y.css"><link rel="stylesheet" href="/css/liquid-glass.css"></head>
-<body><a class="skip-link" href="#main-content">Lewati ke konten utama</a><header class="site-header"><div class="identity-bar"><a class="uny-seal" href="{{ route('home', [], false) }}"><span><img src="/assets/logo-uny-reference.png" alt="Lambang UNY"></span></a><div class="institution-name"><strong>Universitas Negeri Yogyakarta</strong><span>Fakultas Teknik · Program Studi Pendidikan Teknik Elektronika</span></div></div><div class="platform-bar"><a class="course-brand" href="{{ route('home', [], false) }}">Praktik Elektronika Medis</a><button class="menu-toggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span></button><nav class="main-nav"><a href="{{ route('home', [], false) }}">Beranda</a><a href="{{ route('materi', [], false) }}">Materi</a><a class="active" href="{{ route('praktikum', [], false) }}">Praktikum</a><a href="{{ route('monitor-trainer', [], false) }}">Monitor Heart Rate (BLE)</a><a href="{{ route('evaluasi', [], false) }}">Evaluasi</a><a href="{{ route('laporan', [], false) }}">Unggah Laporan</a><a href="{{ route('asisten-ai', [], false) }}">Asisten AI</a><a href="{{ route('profil-dosen', [], false) }}">Profil Dosen</a>@auth @if(auth()->user()->isLecturer())<a href="{{ route('dosen.dashboard', [], false) }}">Dashboard Dosen</a>@else<a href="{{ route('student.progress', [], false) }}">Progres Saya</a><a href="{{ route('student.notes', [], false) }}">Catatan</a>@endif @endauth</nav>@auth<form class="logout-form" method="POST" action="{{ route('keluar', [], false) }}">@csrf<button type="submit">Keluar</button></form>@else<a class="header-login" href="{{ route('masuk', [], false) }}">Masuk</a>@endauth</div></header>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>{{ $module['title'] }} | Jobsheet Elektronika Medis</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/identity.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/jobsheet-learning.css"><link rel="stylesheet" href="/css/a11y.css"><link rel="stylesheet" href="/css/liquid-glass.css"></head>
+<body><a class="skip-link" href="#main-content">Lewati ke konten utama</a><header class="site-header"><div class="identity-bar"><a class="uny-seal" href="{{ route('home', [], false) }}"><span><img src="/assets/logo-uny-reference.png" alt="Lambang UNY"></span></a><div class="institution-name"><strong>Universitas Negeri Yogyakarta</strong><span>Fakultas Teknik · Program Studi Pendidikan Teknik Elektronika</span></div></div><div class="platform-bar"><a class="course-brand" href="{{ route('home', [], false) }}"><img class="brand-logo-icon" src="/favicon.svg" alt="" width="24" height="24"><span>Praktik Elektronika Medis</span></a><button class="menu-toggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span></button><nav class="main-nav"><a href="{{ route('home', [], false) }}">Beranda</a><a href="{{ route('materi', [], false) }}">Materi</a><a class="active" href="{{ route('praktikum', [], false) }}">Praktikum</a><a href="{{ route('monitor-trainer', [], false) }}">Monitor Heart Rate (BLE)</a><a href="{{ route('evaluasi', [], false) }}">Evaluasi</a><a href="{{ route('laporan', [], false) }}">Unggah Laporan</a><a href="{{ route('asisten-ai', [], false) }}">Asisten AI</a><a href="{{ route('profil-dosen', [], false) }}">Profil Dosen</a>@auth @if(auth()->user()->isLecturer())<a href="{{ route('dosen.dashboard', [], false) }}">Dashboard Dosen</a>@else<a href="{{ route('student.progress', [], false) }}">Progres Saya</a><a href="{{ route('student.notes', [], false) }}">Catatan</a>@endif @endauth</nav>@auth<form class="logout-form" method="POST" action="{{ route('keluar', [], false) }}">@csrf<button type="submit">Keluar</button></form>@else<a class="header-login" href="{{ route('masuk', [], false) }}">Masuk</a>@endauth</div></header>
 <main id="main-content" tabindex="-1"><section class="page-hero"><p class="eyebrow">{{ $edition['year'] }} · {{ $module['group'] }} · Jobsheet {{ $module['number'] ?? '—' }}</p><h1>{{ $module['title'] }}</h1><p>{{ $module['summary'] }}</p></section>
 <section class="page-content"><p style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><a href="{{ route('praktikum') }}#jobsheet">← Kembali ke Praktikum &amp; Jobsheet</a><a class="button outline" href="{{ route('evaluasi') }}?jobsheet={{ $module['slug'] }}#latihan-jobsheet">Latihan 10 Soal Jobsheet Ini →</a></p>
 <div class="ai-boundary"><strong>Referensi sumber sementara</strong>
@@ -9,6 +9,49 @@
 <p>{{ $edition['source_note'] ?? 'Gunakan dokumen sumber untuk membaca teori, K3, alat dan bahan, langkah kerja, tabel pengamatan, serta pertanyaan diskusi secara lengkap.' }}</p>
 <p>Ringkasan di website ini belum menggantikan prosedur lengkap pada dokumen asli. Ikuti supervisi dosen untuk penggunaan peralatan medis dan percobaan yang melibatkan tubuh manusia.</p>
 </div>
+@php
+    $pdfRelative = null;
+    if (file_exists(public_path('jobsheets/'.$module['slug'].'.pdf'))) {
+        $pdfRelative = '/jobsheets/'.$module['slug'].'.pdf';
+    } elseif (file_exists(public_path('jobsheets/'.$edition['id'].'.pdf'))) {
+        $pdfRelative = '/jobsheets/'.$edition['id'].'.pdf';
+    }
+    $pdfSrc = $pdfRelative ? $pdfRelative.'#page='.($module['pdf_page'] ?? 1) : null;
+@endphp
+<section class="lg-pdf-webview" id="pdf-webview-panel" aria-labelledby="pdf-webview-heading">
+    <div class="lg-pdf-toolbar no-print">
+        <div class="lg-pdf-toolbar-title">
+            <strong id="pdf-webview-heading">Pembaca Dokumen Jobsheet (PDF Webview)</strong>
+            <small id="pdf-webview-status">
+                {{ $pdfSrc ? 'Menampilkan berkas PDF resmi modul.' : 'Mode Dokumen A4 · Klik "Buka File PDF Asli" jika ingin memuat berkas .pdf langsung dari perangkat.' }}
+            </small>
+        </div>
+        <div class="lg-pdf-toolbar-actions">
+            <label class="lg-pdf-btn is-primary" style="margin:0">
+                <span>Buka File PDF Asli (.pdf)</span>
+                <input id="local-pdf-picker" type="file" accept="application/pdf" style="display:none">
+            </label>
+            <a id="pdf-newtab-link" class="lg-pdf-btn" href="{{ $pdfSrc ?? '#' }}" target="_blank" rel="noopener" @if(!$pdfSrc) hidden @endif>Buka di Tab Baru ↗</a>
+            <button type="button" class="lg-pdf-btn" onclick="window.print()">Cetak / Simpan PDF</button>
+        </div>
+    </div>
+    <div class="lg-pdf-frame-wrap" id="pdf-iframe-wrap" @if(!$pdfSrc) hidden @endif>
+        <iframe id="pdf-webview-iframe" class="lg-pdf-iframe" title="Pembaca PDF {{ $module['title'] }}" src="{{ $pdfSrc ?? '' }}"></iframe>
+    </div>
+    @if(!$pdfSrc && count($pages) > 0)
+        <div class="lg-pdf-doc-scroll" id="pdf-a4-fallback">
+            @foreach($pages as $page)
+                <article class="lg-pdf-a4-page" id="halaman-{{ $page['pdf_page'] }}">
+                    <header class="lg-pdf-a4-head">
+                        <span>{{ $module['title'] }} · Jobsheet {{ $module['number'] ?? '—' }}</span>
+                        <span>Halaman PDF {{ $page['pdf_page'] }}</span>
+                    </header>
+                    <div class="lg-pdf-a4-body">{{ $page['text'] }}</div>
+                </article>
+            @endforeach
+        </div>
+    @endif
+</section>
 @if($edition['id'] === 'panduan-instrumentasi-elektronika-medis-2019' && $module['slug'] === 'penguat-ad620')
 <section data-ad620-calculator aria-labelledby="ad620-calculator-heading" style="margin:2rem 0;padding:1.5rem;border:1px solid #cad9e8;border-radius:16px;background:#f7fbff">
 <h2 id="ad620-calculator-heading">Kalkulator Interaktif AD620</h2>
@@ -197,21 +240,53 @@
 </section>
 @endif
 @if(count($pages) > 0)
-<section aria-labelledby="source-text-heading" style="margin-top:2rem">
-<h2 id="source-text-heading">Arsip Teks PDF per Halaman</h2>
-<p>Arsip berikut menampilkan transkripsi lengkap lapisan teks sebagai pembanding materi terstruktur di atas.</p>
-<p>Materi berikut merupakan hasil ekstraksi lapisan teks PDF berdasarkan halaman sumber. Untuk memastikan bentuk rangkaian, rumus, diagram, dan tabel, tetap gunakan PDF asli; tata letaknya belum sepenuhnya dapat dipertahankan.</p>
+<details style="margin-top:2rem;border:1px solid #d9e3ef;border-radius:14px;padding:1rem;background:#fff">
+<summary style="cursor:pointer;font-weight:700">Arsip Teks PDF per Halaman ({{ count($pages) }} halaman)</summary>
+<p style="margin-top:.75rem">Transkripsi lapisan teks PDF tersedia pada Pembaca Dokumen A4 di atas atau dapat dibuka per halaman di bawah ini.</p>
 @foreach($pages as $page)
-<details id="halaman-{{ $page['pdf_page'] }}" style="margin:1rem 0;border:1px solid #d9e3ef;border-radius:12px;padding:1rem;background:#fff">
+<details style="margin:.75rem 0;border:1px solid #e3ecf5;border-radius:10px;padding:.85rem;background:#fafdff">
 <summary style="cursor:pointer;font-weight:700">Halaman PDF {{ $page['pdf_page'] }}</summary>
-<div style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;margin-top:1rem;font-family:inherit">{{ $page['text'] }}</div>
+<div style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;margin-top:.75rem;font-family:inherit">{{ $page['text'] }}</div>
 </details>
 @endforeach
-</section>
+</details>
 @else
 <p>Konten lengkap untuk modul ini belum tersedia dalam folder sumber.</p>
 @endif
-</section></main><script src="/js/script.js"></script><script src="/js/liquid-glass.js" defer></script>@if(count($activities['tables'] ?? []) > 0 || count($activities['discussion'] ?? []) > 0)<script defer src="/js/jobsheet-observations.js"></script>
+</section></main><script src="/js/script.js"></script><script src="/js/liquid-glass.js" defer></script>
+<script>
+(() => {
+    const picker = document.getElementById('local-pdf-picker');
+    const iframe = document.getElementById('pdf-webview-iframe');
+    const iframeWrap = document.getElementById('pdf-iframe-wrap');
+    const fallbackDoc = document.getElementById('pdf-a4-fallback');
+    const statusEl = document.getElementById('pdf-webview-status');
+    const newTabLink = document.getElementById('pdf-newtab-link');
+    let currentBlobUrl = null;
+
+    picker?.addEventListener('change', (event) => {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+        currentBlobUrl = URL.createObjectURL(file);
+        const pageNum = @json($module['pdf_page'] ?? 1);
+        const srcUrl = `${currentBlobUrl}#page=${pageNum}`;
+        if (iframe && iframeWrap) {
+            iframe.src = srcUrl;
+            iframeWrap.hidden = false;
+        }
+        if (fallbackDoc) fallbackDoc.hidden = true;
+        if (newTabLink) {
+            newTabLink.href = srcUrl;
+            newTabLink.hidden = false;
+        }
+        if (statusEl) {
+            statusEl.textContent = `Menampilkan berkas lokal: ${file.name}`;
+        }
+    });
+})();
+</script>
+@if(count($activities['tables'] ?? []) > 0 || count($activities['discussion'] ?? []) > 0)<script defer src="/js/jobsheet-observations.js"></script>
 @endif
 @if(count($activities['tables'] ?? []) > 0 || count($activities['discussion'] ?? []) > 0)
 <script defer src="/js/jobsheet-workspace.js"></script>
