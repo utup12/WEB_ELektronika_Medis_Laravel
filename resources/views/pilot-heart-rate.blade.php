@@ -61,6 +61,7 @@
         </section>
 
         <section class="page-content">
+            <p style="margin:0 0 14px"><a href="{{ route('praktikum') }}">← Kembali ke Materi &amp; Praktikum</a> · <a href="{{ route('materi') }}">Ringkasan Materi</a></p>
             <div class="ai-boundary">
                 <strong>Status kandidat</strong>
                 Heart Rate/PPG dipakai sementara karena Monitor Trainer sudah tersedia. Halaman ini bukan bukti bahwa Heart Rate/PPG telah ditetapkan sebagai modul penelitian resmi atau bahwa perangkat BLE fisik telah tervalidasi.

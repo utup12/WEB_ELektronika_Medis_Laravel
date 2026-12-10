@@ -70,7 +70,7 @@ html[data-theme='dark'] .simulation-card p{color:#b8cdd6}
     </section>
 
     <details class="lecturer-section" id="panduan-praktikum" aria-labelledby="panduan-praktikum-heading" style="margin-top:1.25rem;padding:1rem 1.25rem;border-radius:14px;border:1px solid #d4e1ef;background:rgba(255,255,255,.72)">
-        <summary id="panduan-praktikum-heading" style="cursor:pointer;font-weight:700">Panduan Singkat Pelaksanaan Praktikum (Sebelum · Saat · Sesudah)</summary>
+        <summary id="panduan-praktikum-heading" style="cursor:pointer;font-weight:700">Panduan Praktikum (Sebelum · Saat · Sesudah)</summary>
         <ol class="page-list" style="margin-top:1rem">
             <li><span>01 · Sebelum</span><div><strong>Siapkan diri dan peralatan</strong><p>Pelajari tujuan modul, siapkan alat dan bahan, lalu pastikan area kerja serta perangkat aman.</p></div></li>
             <li><span>02 · Saat</span><div><strong>Ikuti langkah kerja</strong><p>Rakit dan ukur sesuai jobsheet. Catat hasil pengamatan di laporan sementara.</p></div></li>
@@ -79,7 +79,7 @@ html[data-theme='dark'] .simulation-card p{color:#b8cdd6}
     </details>
 
     <section class="lecturer-section" id="jobsheet" aria-labelledby="jobsheet-catalog-heading">
-        <h2 id="jobsheet-catalog-heading">Daftar Jobsheet (Webview Dokumen)</h2>
+        <h2 id="jobsheet-catalog-heading">Katalog Jobsheet (Webview Dokumen)</h2>
         <p>Klik <strong>Mulai Praktikum</strong> pada topik di bawah untuk membuka dokumen jobsheet dalam mode pembaca.</p>
 
         @forelse ($editions as $edition)
