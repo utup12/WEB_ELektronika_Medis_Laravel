@@ -33,8 +33,7 @@
             <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span></button>
             <nav class="main-nav" aria-label="Navigasi utama">
                 <a href="{{ route('home', [], false) }}">Beranda</a>
-                <a href="{{ route('materi', [], false) }}">Materi</a>
-                <a href="{{ route('praktikum', [], false) }}">Praktikum</a>
+                <a href="{{ route('praktikum', [], false) }}">Materi &amp; Praktikum</a>
                 <a href="{{ route('monitor-trainer', [], false) }}">Monitor Heart Rate (BLE)</a>
                 <a href="{{ route('evaluasi', [], false) }}">Evaluasi</a>
                 <a href="{{ route('laporan', [], false) }}">Unggah Laporan</a>

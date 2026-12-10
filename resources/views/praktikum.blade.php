@@ -37,30 +37,50 @@ html[data-theme='dark'] .simulation-card p{color:#b8cdd6}
         <span class="lg-proto-dot" aria-hidden="true"></span>
         <span>Prototipe Semester 2 · Materi &amp; Jobsheet dalam tahap penyesuaian</span>
     </div>
-    <p class="eyebrow">Panduan, jobsheet &amp; simulasi praktikum</p>
-    <h1>Praktikum</h1>
-    <p>Ikuti panduan pelaksanaan di bawah ini terlebih dahulu, pilih topik jobsheet untuk menekan tombol mulai praktikum, atau gunakan simulasi sementara Heart Rate Smartwatch.</p>
-    <div class="praktikum-jump">
-        <a class="button outline" href="#panduan-praktikum">01. Panduan Praktikum</a>
-        <a class="button outline" href="#jobsheet">02. Daftar Jobsheet</a>
-        <a class="button outline" href="#simulasi-heart-rate">03. Simulasi Smartwatch</a>
-    </div>
+    <p class="eyebrow">Materi, jobsheet &amp; simulasi praktikum</p>
+    <h1>Materi &amp; Praktikum</h1>
+    <p>Ringkasan materi dan daftar jobsheet digabung dalam satu halaman agar mudah dibuka saat praktikum dan penyusunan laporan sementara.</p>
 </section>
 
 <section class="page-content">
-    <section class="lecturer-section" id="panduan-praktikum" aria-labelledby="panduan-praktikum-heading" style="margin-top:0">
-        <h2 id="panduan-praktikum-heading">Panduan Praktikum</h2>
-        <p>Gunakan panduan ini sebelum membuka jobsheet agar kegiatan berjalan aman, terukur, dan terdokumentasi dengan baik.</p>
-        <ol class="page-list">
-            <li><span>01 · Sebelum</span><div><strong>Siapkan diri dan peralatan</strong><p>Pelajari tujuan modul, siapkan alat dan bahan, lalu pastikan area kerja serta perangkat dalam kondisi aman.</p></div></li>
-            <li><span>02 · Saat</span><div><strong>Ikuti langkah kerja</strong><p>Rakit dan ukur sesuai jobsheet. Catat hasil pengamatan serta perubahan yang terjadi pada rangkaian atau sinyal.</p></div></li>
-            <li><span>03 · Sesudah</span><div><strong>Dokumentasikan hasil</strong><p>Rapikan peralatan, analisis data yang diperoleh, lalu susun laporan praktikum sesuai ketentuan dosen pengampu.</p></div></li>
-        </ol>
+    <section class="lecturer-section" id="materi" aria-labelledby="materi-ringkas-heading" style="margin-top:0">
+        <h2 id="materi-ringkas-heading">Ringkasan Materi Dasar</h2>
+        <div class="content-grid">
+            <article class="content-card">
+                <span>01 · Penguat Sinyal</span>
+                <h3>Instrumentasi, AD620 &amp; Adder</h3>
+                <p>Penguatan sinyal biopotensial (mV), impedansi masukan tinggi, CMRR, serta penggeser level DC sebelum ADC.</p>
+            </article>
+            <article class="content-card">
+                <span>02 · Filter Aktif</span>
+                <h3>LPF, HPF, BPF &amp; Notch 50 Hz</h3>
+                <p>Perancangan filter aktif orde 1–3 dan Twin-T notch filter untuk menapis derau jala-jala listrik 50 Hz.</p>
+            </article>
+            <article class="content-card">
+                <span>03 · Aplikasi Biomedis</span>
+                <h3>PPG, LM35, ECG &amp; EMG</h3>
+                <p>Sensor optik LED-LDR, sensor suhu LM35, perekaman sinyal jantung ECG, dan kontraksi otot EMG.</p>
+            </article>
+            <article class="content-card">
+                <span>04 · Persiapan</span>
+                <h3>Panduan 3 Langkah</h3>
+                <p>Pahami tujuan &amp; K3, rakit serta ukur sesuai jobsheet, lalu tulis data pengamatan pada laporan sementara.</p>
+            </article>
+        </div>
     </section>
 
+    <details class="lecturer-section" id="panduan-praktikum" aria-labelledby="panduan-praktikum-heading" style="margin-top:1.25rem;padding:1rem 1.25rem;border-radius:14px;border:1px solid #d4e1ef;background:rgba(255,255,255,.72)">
+        <summary id="panduan-praktikum-heading" style="cursor:pointer;font-weight:700">Panduan Singkat Pelaksanaan Praktikum (Sebelum · Saat · Sesudah)</summary>
+        <ol class="page-list" style="margin-top:1rem">
+            <li><span>01 · Sebelum</span><div><strong>Siapkan diri dan peralatan</strong><p>Pelajari tujuan modul, siapkan alat dan bahan, lalu pastikan area kerja serta perangkat aman.</p></div></li>
+            <li><span>02 · Saat</span><div><strong>Ikuti langkah kerja</strong><p>Rakit dan ukur sesuai jobsheet. Catat hasil pengamatan di laporan sementara.</p></div></li>
+            <li><span>03 · Sesudah</span><div><strong>Dokumentasikan hasil</strong><p>Rapikan peralatan, analisis data, lalu unggah laporan akhir sesuai ketentuan dosen.</p></div></li>
+        </ol>
+    </details>
+
     <section class="lecturer-section" id="jobsheet" aria-labelledby="jobsheet-catalog-heading">
-        <h2 id="jobsheet-catalog-heading">Katalog Jobsheet</h2>
-        <p>Pilih topik praktikum sesuai edisi panduan lalu klik <strong>Mulai Praktikum</strong> untuk membuka teori, K3, lembar pengamatan, dan latihan diskusi modul.</p>
+        <h2 id="jobsheet-catalog-heading">Daftar Jobsheet (Webview Dokumen)</h2>
+        <p>Klik <strong>Mulai Praktikum</strong> pada topik di bawah untuk membuka dokumen jobsheet dalam mode pembaca.</p>
 
         @forelse ($editions as $edition)
             <section class="sheet-edition" aria-labelledby="edition-{{ $loop->index }}">

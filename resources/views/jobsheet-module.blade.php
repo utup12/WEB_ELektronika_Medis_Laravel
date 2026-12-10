@@ -1,14 +1,9 @@
 <!doctype html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>{{ $module['title'] }} | Jobsheet Elektronika Medis</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/identity.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/jobsheet-learning.css"><link rel="stylesheet" href="/css/a11y.css"><link rel="stylesheet" href="/css/liquid-glass.css"></head>
-<body><a class="skip-link" href="#main-content">Lewati ke konten utama</a><header class="site-header"><div class="identity-bar"><a class="uny-seal" href="{{ route('home', [], false) }}"><span><img src="/assets/logo-uny-reference.png" alt="Lambang UNY"></span></a><div class="institution-name"><strong>Universitas Negeri Yogyakarta</strong><span>Fakultas Teknik · Program Studi Pendidikan Teknik Elektronika</span></div></div><div class="platform-bar"><a class="course-brand" href="{{ route('home', [], false) }}"><img class="brand-logo-icon" src="/favicon.svg" alt="" width="24" height="24"><span>Praktik Elektronika Medis</span></a><button class="menu-toggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span></button><nav class="main-nav"><a href="{{ route('home', [], false) }}">Beranda</a><a href="{{ route('materi', [], false) }}">Materi</a><a class="active" href="{{ route('praktikum', [], false) }}">Praktikum</a><a href="{{ route('monitor-trainer', [], false) }}">Monitor Heart Rate (BLE)</a><a href="{{ route('evaluasi', [], false) }}">Evaluasi</a><a href="{{ route('laporan', [], false) }}">Unggah Laporan</a><a href="{{ route('asisten-ai', [], false) }}">Asisten AI</a><a href="{{ route('profil-dosen', [], false) }}">Profil Dosen</a>@auth @if(auth()->user()->isLecturer())<a href="{{ route('dosen.dashboard', [], false) }}">Dashboard Dosen</a>@else<a href="{{ route('student.progress', [], false) }}">Progres Saya</a><a href="{{ route('student.notes', [], false) }}">Catatan</a>@endif @endauth</nav>@auth<form class="logout-form" method="POST" action="{{ route('keluar', [], false) }}">@csrf<button type="submit">Keluar</button></form>@else<a class="header-login" href="{{ route('masuk', [], false) }}">Masuk</a>@endauth</div></header>
+<body><a class="skip-link" href="#main-content">Lewati ke konten utama</a><header class="site-header"><div class="identity-bar"><a class="uny-seal" href="{{ route('home', [], false) }}"><span><img src="/assets/logo-uny-reference.png" alt="Lambang UNY"></span></a><div class="institution-name"><strong>Universitas Negeri Yogyakarta</strong><span>Fakultas Teknik · Program Studi Pendidikan Teknik Elektronika</span></div></div><div class="platform-bar"><a class="course-brand" href="{{ route('home', [], false) }}"><img class="brand-logo-icon" src="/favicon.svg" alt="" width="24" height="24"><span>Praktik Elektronika Medis</span></a><button class="menu-toggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span></button><nav class="main-nav"><a href="{{ route('home', [], false) }}">Beranda</a><a class="active" href="{{ route('praktikum', [], false) }}">Materi &amp; Praktikum</a><a href="{{ route('monitor-trainer', [], false) }}">Monitor Heart Rate (BLE)</a><a href="{{ route('evaluasi', [], false) }}">Evaluasi</a><a href="{{ route('laporan', [], false) }}">Unggah Laporan</a><a href="{{ route('asisten-ai', [], false) }}">Asisten AI</a><a href="{{ route('profil-dosen', [], false) }}">Profil Dosen</a>@auth @if(auth()->user()->isLecturer())<a href="{{ route('dosen.dashboard', [], false) }}">Dashboard Dosen</a>@else<a href="{{ route('student.progress', [], false) }}">Progres Saya</a><a href="{{ route('student.notes', [], false) }}">Catatan</a>@endif @endauth</nav>@auth<form class="logout-form" method="POST" action="{{ route('keluar', [], false) }}">@csrf<button type="submit">Keluar</button></form>@else<a class="header-login" href="{{ route('masuk', [], false) }}">Masuk</a>@endauth</div></header>
 <main id="main-content" tabindex="-1"><section class="page-hero"><p class="eyebrow">{{ $edition['year'] }} · {{ $module['group'] }} · Jobsheet {{ $module['number'] ?? '—' }}</p><h1>{{ $module['title'] }}</h1><p>{{ $module['summary'] }}</p></section>
-<section class="page-content"><p style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><a href="{{ route('praktikum') }}#jobsheet">← Kembali ke Praktikum &amp; Jobsheet</a><a class="button outline" href="{{ route('evaluasi') }}?jobsheet={{ $module['slug'] }}#latihan-jobsheet">Latihan 10 Soal Jobsheet Ini →</a></p>
-<div class="ai-boundary"><strong>Referensi sumber sementara</strong>
-<p>Judul panduan: {{ $edition['title'] }}. Penyusun: {{ $edition['author'] ?? 'Tidak dicantumkan' }}. Mulai halaman PDF: {{ $module['pdf_page'] ?? 'Belum tercatat' }}.</p>
-<p>{{ $edition['status'] ?? 'Status belum diverifikasi.' }}</p>
-<p>{{ $edition['source_note'] ?? 'Gunakan dokumen sumber untuk membaca teori, K3, alat dan bahan, langkah kerja, tabel pengamatan, serta pertanyaan diskusi secara lengkap.' }}</p>
-<p>Ringkasan di website ini belum menggantikan prosedur lengkap pada dokumen asli. Ikuti supervisi dosen untuk penggunaan peralatan medis dan percobaan yang melibatkan tubuh manusia.</p>
-</div>
+<section class="page-content"><p style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><a href="{{ route('praktikum') }}#jobsheet">← Kembali ke Materi &amp; Praktikum</a><a class="button outline" href="{{ route('evaluasi') }}?jobsheet={{ $module['slug'] }}#latihan-jobsheet">Latihan Soal Modul Ini →</a></p>
+<p style="margin:.4rem 0 1rem;color:#4a6075;font-size:.9rem"><strong>Sumber:</strong> {{ $edition['title'] }} · Mulai halaman PDF {{ $module['pdf_page'] ?? '—' }}. Gunakan dokumen di bawah ini sebagai acuan saat menulis laporan sementara.</p>
 @php
     $pdfRelative = null;
     if (file_exists(public_path('jobsheets/'.$module['slug'].'.pdf'))) {
@@ -52,6 +47,9 @@
         </div>
     @endif
 </section>
+<details class="no-print" style="margin:1.5rem 0;padding:1rem 1.25rem;border-radius:16px;border:1px solid #d4e1ef;background:rgba(255,255,255,.76)">
+<summary style="cursor:pointer;font-weight:700;color:#0b3b62">Alat Bantu Tambahan (Kalkulator, Tabel Pengamatan Digital &amp; Ringkasan Bagian)</summary>
+<div style="margin-top:1rem">
 @if($edition['id'] === 'panduan-instrumentasi-elektronika-medis-2019' && $module['slug'] === 'penguat-ad620')
 <section data-ad620-calculator aria-labelledby="ad620-calculator-heading" style="margin:2rem 0;padding:1.5rem;border:1px solid #cad9e8;border-radius:16px;background:#f7fbff">
 <h2 id="ad620-calculator-heading">Kalkulator Interaktif AD620</h2>
@@ -239,18 +237,9 @@
 @endforeach
 </section>
 @endif
-@if(count($pages) > 0)
-<details style="margin-top:2rem;border:1px solid #d9e3ef;border-radius:14px;padding:1rem;background:#fff">
-<summary style="cursor:pointer;font-weight:700">Arsip Teks PDF per Halaman ({{ count($pages) }} halaman)</summary>
-<p style="margin-top:.75rem">Transkripsi lapisan teks PDF tersedia pada Pembaca Dokumen A4 di atas atau dapat dibuka per halaman di bawah ini.</p>
-@foreach($pages as $page)
-<details style="margin:.75rem 0;border:1px solid #e3ecf5;border-radius:10px;padding:.85rem;background:#fafdff">
-<summary style="cursor:pointer;font-weight:700">Halaman PDF {{ $page['pdf_page'] }}</summary>
-<div style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;margin-top:.75rem;font-family:inherit">{{ $page['text'] }}</div>
+</div>
 </details>
-@endforeach
-</details>
-@else
+@if(count($pages) === 0)
 <p>Konten lengkap untuk modul ini belum tersedia dalam folder sumber.</p>
 @endif
 </section></main><script src="/js/script.js"></script><script src="/js/liquid-glass.js" defer></script>
