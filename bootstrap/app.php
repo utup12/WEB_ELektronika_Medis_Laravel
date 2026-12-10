@@ -24,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias(['auth' => EnsureAuthenticated::class, 'lecturer' => EnsureLecturer::class]);
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
         $middleware->prependToPriorityList(Authenticate::class, RestoreEphemeralUser::class);
+        $middleware->prependToPriorityList(EnsureAuthenticated::class, RestoreEphemeralUser::class);
 
         $middleware->web(append: [
             HandleAppearance::class,
