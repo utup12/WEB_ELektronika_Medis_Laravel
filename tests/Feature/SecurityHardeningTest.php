@@ -141,3 +141,11 @@ test('lecturer attendance page wires the roster inputs to the submit form', func
         ->assertOk()
         ->assertSee('id="attendance-form"', false);
 });
+
+test('authenticated student can view the attendance page', function () {
+    $student = User::factory()->create(['role' => 'student']);
+
+    $this->actingAs($student)->get(route('attendance.index'))
+        ->assertOk()
+        ->assertSee('Presensi Mahasiswa');
+});

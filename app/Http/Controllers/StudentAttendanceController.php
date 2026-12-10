@@ -11,7 +11,34 @@ class StudentAttendanceController extends Controller
 {
     public function index(Request $request): View
     {
-        return view('presensi', ['announcements' => DB::table('announcements')->whereNotNull('published_at')->latest('published_at')->take(8)->get(), 'history' => DB::table('attendances')->join('attendance_sessions', 'attendance_sessions.id', '=', 'attendances.attendance_session_id')->where('attendances.user_id', $request->user()->id)->select('attendance_sessions.module', 'attendances.checked_in_at', 'attendances.status')->latest('attendances.checked_in_at')->get()]);
+        $announcements = collect();
+        $history = collect();
+
+        try {
+            $announcements = DB::table('announcements')
+                ->whereNotNull('published_at')
+                ->latest('published_at')
+                ->take(8)
+                ->get();
+
+            $user = $request->user();
+            if ($user !== null) {
+                $history = DB::table('attendances')
+                    ->join('attendance_sessions', 'attendance_sessions.id', '=', 'attendances.attendance_session_id')
+                    ->where('attendances.user_id', $user->id)
+                    ->select('attendance_sessions.module', 'attendances.checked_in_at', 'attendances.status')
+                    ->orderByDesc('attendances.checked_in_at')
+                    ->get();
+            }
+        } catch (\Throwable) {
+            $announcements = collect();
+            $history = collect();
+        }
+
+        return view('presensi', [
+            'announcements' => $announcements,
+            'history' => $history,
+        ]);
     }
 
     public function store(Request $request): RedirectResponse
