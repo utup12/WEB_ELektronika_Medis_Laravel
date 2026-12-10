@@ -7,6 +7,7 @@ use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\RestoreEphemeralUser;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetTeamUrlDefaults;
+use Illuminate\Auth\Middleware\Authenticate;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -22,6 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias(['auth' => EnsureAuthenticated::class, 'lecturer' => EnsureLecturer::class]);
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
+        $middleware->prependToPriorityList(Authenticate::class, RestoreEphemeralUser::class);
 
         $middleware->web(append: [
             HandleAppearance::class,
