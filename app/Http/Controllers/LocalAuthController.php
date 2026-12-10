@@ -53,6 +53,12 @@ class LocalAuthController extends Controller
         }
 
         $request->session()->regenerate();
+        $request->session()->put('ephemeral_user', [
+            'name' => $user->name,
+            'email' => $user->email,
+            'password' => $user->password,
+            'role' => $user->role,
+        ]);
 
         return redirect()->intended(route('home'));
     }
@@ -73,6 +79,12 @@ class LocalAuthController extends Controller
 
         Auth::login($user);
         $request->session()->regenerate();
+        $request->session()->put('ephemeral_user', [
+            'name' => $user->name,
+            'email' => $user->email,
+            'password' => $user->password,
+            'role' => $user->role,
+        ]);
 
         return redirect()->route('home');
     }

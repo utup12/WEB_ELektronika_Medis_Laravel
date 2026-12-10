@@ -4,6 +4,7 @@ use App\Http\Middleware\EnsureAuthenticated;
 use App\Http\Middleware\EnsureLecturer;
 use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\RestoreEphemeralUser;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetTeamUrlDefaults;
 use Illuminate\Foundation\Application;
@@ -27,6 +28,7 @@ return Application::configure(basePath: dirname(__DIR__))
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
             SetTeamUrlDefaults::class,
+            RestoreEphemeralUser::class,
             SecurityHeaders::class,
         ]);
     })
