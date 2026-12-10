@@ -17,7 +17,7 @@ test('registered user is restored across ephemeral sqlite containers via encrypt
 
     // Simulate landing on another container whose SQLite lacks the new user row.
     User::query()->where('name', 'Mahasiswa Baru')->delete();
-    Auth::logout();
+    Auth::forgetGuards();
 
     $this->get(route('student.progress'))
         ->assertOk()
