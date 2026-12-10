@@ -137,9 +137,9 @@
                     <svg class="lg-ecg-svg" viewBox="0 0 320 76" preserveAspectRatio="none" aria-hidden="true">
                         <path class="lg-ecg-trace" d="M0 44 H42 L52 38 L60 44 H84 L92 48 L100 10 L108 64 L116 36 L124 44 H168 L178 38 L186 44 H210 L218 48 L226 10 L234 64 L242 36 L250 44 H320"/>
                     </svg>
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:#c9e4ff">
+                    <div class="lg-hero-ecg-foot">
                         <span>Web Bluetooth (0x180D) &amp; Mode Simulasi</span>
-                        <a href="{{ route('monitor-trainer', [], false) }}" style="color:#5df2df;font-weight:700;text-decoration:none">Buka Monitor →</a>
+                        <a class="lg-hero-ecg-link" href="{{ route('monitor-trainer', [], false) }}">Buka Monitor →</a>
                     </div>
                 </aside>
             </div>
