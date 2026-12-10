@@ -124,6 +124,8 @@
 
 .jobsheet-observations,
 .jobsheet-discussion {
+    max-width: 100%;
+    overflow-x: hidden;
     margin: 2.5rem 0;
 }
 
@@ -131,6 +133,7 @@
 .jobsheet-discussion-item {
     min-width: 0;
     max-width: 100%;
+    overflow-x: hidden;
     margin: 1rem 0;
     padding: clamp(1rem, 2.5vw, 1.5rem);
     border: 1px solid #d5e2ef;
