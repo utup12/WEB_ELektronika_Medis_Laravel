@@ -9,6 +9,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>{{ $title ?? 'Praktik Elektronika Medis' }}</title>
     <link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/identity.css"><link rel="stylesheet" href="/css/pages.css">
 <link rel="stylesheet" href="/css/a11y.css">
+<link rel="stylesheet" href="/css/liquid-glass.css">
 </head>
 <body><a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 <header class="site-header"><div class="identity-bar"><a class="uny-seal" href="{{ route('home', [], false) }}"><span><img src="/assets/logo-uny-reference.png" alt="Lambang UNY"></span></a><div class="institution-name"><strong>Universitas Negeri Yogyakarta</strong><span>Fakultas Teknik · Program Studi Pendidikan Teknik Elektronika</span></div></div>

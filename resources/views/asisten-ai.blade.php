@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="/css/identity.css">
     <link rel="stylesheet" href="/css/ai.css">
     <link rel="stylesheet" href="/css/a11y.css">
+    <link rel="stylesheet" href="/css/liquid-glass.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 </head>

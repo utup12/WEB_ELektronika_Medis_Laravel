@@ -8,7 +8,8 @@
         <link rel="stylesheet" href="/css/identity.css">
         <link rel="stylesheet" href="/css/pages.css">
         <link rel="stylesheet" href="/css/trainer-monitor.css">
-        <link rel="stylesheet" href="/css/a11y.css"></head>
+        <link rel="stylesheet" href="/css/a11y.css">
+        <link rel="stylesheet" href="/css/liquid-glass.css"></head>
     <body><a class="skip-link" href="#main-content">Lewati ke konten utama</a>
         <header class="site-header">
             <div class="identity-bar">
