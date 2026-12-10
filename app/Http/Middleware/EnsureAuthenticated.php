@@ -10,9 +10,7 @@ class EnsureAuthenticated extends Authenticate
 {
     public function handle($request, Closure $next, ...$guards)
     {
-        if ($request instanceof Request) {
-            RestoreEphemeralUser::restoreIfPresent($request);
-        }
+        RestoreEphemeralUser::restoreIfPresent($request);
 
         return parent::handle($request, $next, ...$guards);
     }
