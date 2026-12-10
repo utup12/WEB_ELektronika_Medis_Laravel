@@ -211,7 +211,7 @@
 @else
 <p>Konten lengkap untuk modul ini belum tersedia dalam folder sumber.</p>
 @endif
-</section></main><script src="/js/script.js"></script>@if(count($activities['tables'] ?? []) > 0 || count($activities['discussion'] ?? []) > 0)<script defer src="/js/jobsheet-observations.js"></script>
+</section></main><script src="/js/script.js"></script><script src="/js/liquid-glass.js" defer></script>@if(count($activities['tables'] ?? []) > 0 || count($activities['discussion'] ?? []) > 0)<script defer src="/js/jobsheet-observations.js"></script>
 @endif
 @if(count($activities['tables'] ?? []) > 0 || count($activities['discussion'] ?? []) > 0)
 <script defer src="/js/jobsheet-workspace.js"></script>

@@ -1,39 +1,52 @@
-/* Semi-Blue iOS-Style Liquid Glass Theme Layer */
+/* Semi-Blue iOS-Style Liquid Glass OS Theme Layer */
 :root {
     --lg-bg-light:
         radial-gradient(
-            900px 520px at 8% -6%,
-            rgba(38, 130, 232, 0.2),
+            980px 560px at 8% -6%,
+            rgba(38, 130, 232, 0.24),
             transparent 62%
         ),
         radial-gradient(
-            760px 460px at 92% 10%,
-            rgba(22, 163, 184, 0.16),
+            820px 500px at 94% 12%,
+            rgba(18, 168, 196, 0.18),
             transparent 60%
         ),
-        linear-gradient(180deg, #e7f1fc 0%, #f2f8ff 48%, #dfecfa 100%);
-    --lg-glass-bg: rgba(244, 250, 255, 0.58);
-    --lg-glass-strong: rgba(250, 253, 255, 0.76);
-    --lg-glass-border: rgba(255, 255, 255, 0.72);
-    --lg-glass-highlight: inset 0 1.5px 0 rgba(255, 255, 255, 0.88);
+        linear-gradient(180deg, #e5f0fc 0%, #f1f7ff 48%, #dcebfa 100%);
+    --lg-glass-bg: rgba(244, 250, 255, 0.6);
+    --lg-glass-strong: rgba(251, 254, 255, 0.8);
+    --lg-glass-border: rgba(255, 255, 255, 0.78);
+    --lg-glass-highlight: inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
     --lg-glass-shadow: 0 16px 38px rgba(10, 52, 104, 0.1);
     --lg-nav-bg: linear-gradient(
         125deg,
         rgba(0, 66, 138, 0.84),
-        rgba(14, 102, 180, 0.78)
+        rgba(14, 104, 184, 0.78)
     );
+    --lg-spring: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html,
 body {
     background: var(--lg-bg-light);
     background-attachment: fixed;
+    transition:
+        background 0.35s var(--lg-spring),
+        color 0.25s ease;
 }
 
+/* Unified OS-Grade Top Bar Across All Pages */
 .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
     background: rgba(246, 250, 255, 0.72);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(185%);
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    transition: box-shadow 0.28s var(--lg-spring);
+}
+
+.site-header.is-scrolled {
+    box-shadow: 0 14px 36px rgba(6, 42, 92, 0.16);
 }
 
 .identity-bar {
@@ -41,28 +54,105 @@ body {
 }
 
 .platform-bar {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-height: 60px !important;
+    padding: 9px max(4vw, 24px) !important;
     background: var(--lg-nav-bg) !important;
-    backdrop-filter: blur(22px) saturate(180%);
-    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(185%);
+    -webkit-backdrop-filter: blur(24px) saturate(185%);
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
         0 10px 28px rgba(4, 42, 88, 0.16);
+}
+
+.platform-bar > .nav-dropdown {
+    order: 1 !important;
+    margin: 0 !important;
+}
+
+.platform-bar > .header-tools {
+    order: 2 !important;
+    margin-left: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.platform-bar > .course-brand {
+    order: 2 !important;
+    margin-left: auto !important;
+    font-size: 0.96rem !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+}
+
+.platform-bar > .header-login,
+.platform-bar > .logout-form {
+    order: 3 !important;
+    margin: 0 !important;
+}
+
+.platform-bar > .theme-control,
+.platform-bar > .theme-toggle {
+    order: 4 !important;
+    margin: 0 !important;
 }
 
 .nav-dropdown summary,
 .header-login,
-.theme-control,
-.theme-toggle,
 .logout-form button {
-    background: rgba(255, 255, 255, 0.78) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 16px !important;
+    border-radius: 999px !important;
+    font-size: 0.88rem !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    background: rgba(255, 255, 255, 0.8) !important;
     color: #093768 !important;
-    backdrop-filter: blur(14px) saturate(160%);
-    -webkit-backdrop-filter: blur(14px) saturate(160%);
-    border: 1px solid rgba(255, 255, 255, 0.75) !important;
+    backdrop-filter: blur(14px) saturate(165%);
+    -webkit-backdrop-filter: blur(14px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.78) !important;
     box-shadow:
         0 6px 16px rgba(4, 38, 82, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
-    font-weight: 700;
+        inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+    transition:
+        transform 0.2s var(--lg-spring),
+        background 0.2s ease,
+        box-shadow 0.2s ease !important;
+}
+
+.theme-control,
+.theme-toggle {
+    display: inline-grid !important;
+    place-items: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    font-size: 1.05rem !important;
+    background: rgba(255, 255, 255, 0.8) !important;
+    color: #093768 !important;
+    backdrop-filter: blur(14px) saturate(165%);
+    -webkit-backdrop-filter: blur(14px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.78) !important;
+    box-shadow:
+        0 6px 16px rgba(4, 38, 82, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+    transition:
+        transform 0.25s var(--lg-spring),
+        background 0.2s ease !important;
 }
 
 .nav-dropdown summary:hover,
@@ -70,29 +160,80 @@ body {
 .theme-control:hover,
 .theme-toggle:hover,
 .logout-form button:hover {
-    background: rgba(255, 255, 255, 0.94) !important;
+    background: rgba(255, 255, 255, 0.96) !important;
     color: #004b93 !important;
+    transform: translateY(-1px);
+}
+
+.nav-dropdown summary:active,
+.header-login:active,
+.theme-control:active,
+.theme-toggle:active,
+.logout-form button:active {
+    transform: scale(0.96);
 }
 
 .nav-dropdown[open] .main-nav,
 .main-nav.open {
-    background: rgba(244, 250, 255, 0.82) !important;
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.78) !important;
+    border-radius: 20px !important;
+    padding: 10px !important;
+    background: rgba(244, 250, 255, 0.86) !important;
+    backdrop-filter: blur(26px) saturate(190%);
+    -webkit-backdrop-filter: blur(26px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.82) !important;
     box-shadow:
-        0 22px 48px rgba(8, 50, 102, 0.2),
+        0 24px 52px rgba(8, 50, 102, 0.22),
         var(--lg-glass-highlight) !important;
+    animation: lgMenuPop 0.2s var(--lg-spring);
 }
 
-/* Keep UNY Campus Photo Visible Behind Translucent Liquid Glass */
+@keyframes lgMenuPop {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.nav-dropdown .main-nav a {
+    border-radius: 12px !important;
+    transition:
+        background 0.16s ease,
+        color 0.16s ease,
+        transform 0.16s ease !important;
+}
+
+.nav-dropdown .main-nav a:hover {
+    transform: translateX(2px);
+}
+
+@media (max-width: 680px) {
+    .platform-bar {
+        padding: 8px 14px !important;
+        gap: 8px !important;
+    }
+
+    .platform-bar > .course-brand {
+        display: none !important;
+    }
+
+    .platform-bar > .header-login,
+    .platform-bar > .logout-form {
+        margin-left: auto !important;
+    }
+}
+
+/* UNY Campus Photo Behind iOS-Style Translucent Liquid Glass */
 .hm-hero {
     background-image:
         linear-gradient(
             180deg,
-            rgba(220, 237, 255, 0.45) 0%,
-            rgba(212, 233, 255, 0.36) 52%,
-            rgba(226, 240, 255, 0.62) 100%
+            rgba(218, 236, 255, 0.42) 0%,
+            rgba(208, 231, 255, 0.34) 52%,
+            rgba(224, 240, 255, 0.6) 100%
         ),
         url('/assets/ft-uny.jpg') !important;
     background-position: center, center !important;
@@ -101,15 +242,17 @@ body {
 }
 
 .hm-hero-copy {
-    padding: clamp(26px, 4vw, 44px);
-    border-radius: 26px;
-    background: rgba(244, 250, 255, 0.52);
-    backdrop-filter: blur(20px) saturate(175%);
-    -webkit-backdrop-filter: blur(20px) saturate(175%);
-    border: 1px solid rgba(255, 255, 255, 0.74);
+    position: relative;
+    overflow: hidden;
+    padding: clamp(26px, 4vw, 46px);
+    border-radius: 28px;
+    background: rgba(244, 250, 255, 0.54);
+    backdrop-filter: blur(22px) saturate(185%);
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    border: 1px solid rgba(255, 255, 255, 0.78);
     box-shadow:
-        0 22px 54px rgba(8, 48, 98, 0.16),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.9);
+        0 24px 58px rgba(8, 48, 98, 0.18),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
 }
 
 .page-hero {
@@ -152,11 +295,43 @@ body {
 .jobsheet-readiness,
 .lecturer-profile .lecturer-details,
 .ai-boundary {
+    position: relative;
+    border-radius: 20px;
     background: var(--lg-glass-bg) !important;
-    backdrop-filter: blur(18px) saturate(170%);
-    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(175%);
+    -webkit-backdrop-filter: blur(18px) saturate(175%);
     border: 1px solid var(--lg-glass-border) !important;
     box-shadow: var(--lg-glass-shadow), var(--lg-glass-highlight) !important;
+}
+
+/* Interactive Specular Glint on Glass Surfaces */
+.lg-interactive-glass {
+    --lg-mx: 50%;
+    --lg-my: 50%;
+    transition:
+        transform 0.24s var(--lg-spring),
+        box-shadow 0.24s var(--lg-spring),
+        border-color 0.24s ease,
+        background 0.24s ease;
+}
+
+.lg-interactive-glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+        340px circle at var(--lg-mx) var(--lg-my),
+        rgba(255, 255, 255, 0.42),
+        transparent 62%
+    );
+    transition: opacity 0.25s ease;
+}
+
+.lg-interactive-glass:hover::after {
+    opacity: 1;
 }
 
 .hm-stat-strip > div {
@@ -164,24 +339,31 @@ body {
     padding: 12px 10px;
 }
 
-.hm-jobsheet-card,
-.sheet-card,
-.content-card {
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease,
-        border-color 0.2s ease,
-        background 0.2s ease;
-}
-
 .hm-jobsheet-card:hover,
 .sheet-card:hover,
-.content-card:hover {
+.content-card:hover,
+.hm-outcome-item:hover,
+.summary-card:hover {
+    transform: translateY(-3px);
     background: var(--lg-glass-strong) !important;
-    border-color: rgba(46, 118, 204, 0.65) !important;
+    border-color: rgba(56, 132, 218, 0.65) !important;
     box-shadow:
-        0 20px 42px rgba(10, 58, 116, 0.15),
+        0 22px 46px rgba(10, 58, 116, 0.16),
         var(--lg-glass-highlight) !important;
+}
+
+.key,
+.button {
+    border-radius: 999px !important;
+    transition:
+        transform 0.2s var(--lg-spring),
+        box-shadow 0.2s ease,
+        background 0.2s ease !important;
+}
+
+.key:active,
+.button:active {
+    transform: scale(0.97);
 }
 
 .key--primary,
@@ -189,19 +371,20 @@ body {
 .chat-send {
     background: linear-gradient(
         135deg,
-        rgba(0, 82, 163, 0.92),
-        rgba(11, 116, 199, 0.88)
+        rgba(0, 82, 163, 0.94),
+        rgba(11, 116, 199, 0.9)
     ) !important;
-    border: 1px solid rgba(168, 214, 255, 0.5) !important;
+    border: 1px solid rgba(168, 214, 255, 0.52) !important;
     box-shadow:
         0 10px 24px rgba(0, 75, 147, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+        inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
 }
 
 .key--primary:hover,
 .button.primary:hover,
 .chat-send:hover {
     background: linear-gradient(135deg, #004288, #0962ad) !important;
+    transform: translateY(-1px);
 }
 
 /* Dark Mode Semi-Blue Liquid Glass */
@@ -210,13 +393,13 @@ html[data-theme='dark'] body,
 body.dark-mode {
     background:
         radial-gradient(
-            900px 520px at 12% -5%,
-            rgba(30, 108, 196, 0.24),
+            980px 560px at 12% -5%,
+            rgba(30, 108, 196, 0.26),
             transparent 62%
         ),
         radial-gradient(
-            760px 460px at 88% 12%,
-            rgba(20, 138, 162, 0.18),
+            820px 500px at 88% 12%,
+            rgba(20, 138, 162, 0.2),
             transparent 60%
         ),
         linear-gradient(180deg, #07111e 0%, #0b192c 52%, #071322 100%) !important;
@@ -247,9 +430,20 @@ body.dark-mode .header-login,
 body.dark-mode .theme-control,
 body.dark-mode .theme-toggle,
 body.dark-mode .logout-form button {
-    background: rgba(16, 42, 74, 0.76) !important;
+    background: rgba(16, 42, 74, 0.78) !important;
     color: #eaf4ff !important;
-    border-color: rgba(124, 182, 244, 0.38) !important;
+    border-color: rgba(124, 182, 244, 0.4) !important;
+    box-shadow:
+        0 6px 16px rgba(2, 10, 24, 0.35),
+        inset 0 1px 0 rgba(168, 212, 255, 0.2) !important;
+}
+
+html[data-theme='dark'] .nav-dropdown[open] .main-nav,
+html[data-theme='dark'] .main-nav.open,
+body.dark-mode .nav-dropdown[open] .main-nav,
+body.dark-mode .main-nav.open {
+    background: rgba(11, 27, 48, 0.88) !important;
+    border-color: rgba(102, 166, 236, 0.36) !important;
 }
 
 html[data-theme='dark'] .hm-hero,
@@ -258,7 +452,7 @@ body.dark-mode .hm-hero {
         linear-gradient(
             180deg,
             rgba(8, 22, 42, 0.68) 0%,
-            rgba(8, 22, 42, 0.62) 52%,
+            rgba(8, 22, 42, 0.6) 52%,
             rgba(7, 17, 30, 0.84) 100%
         ),
         url('/assets/ft-uny.jpg') !important;
@@ -266,11 +460,11 @@ body.dark-mode .hm-hero {
 
 html[data-theme='dark'] .hm-hero-copy,
 body.dark-mode .hm-hero-copy {
-    background: rgba(11, 26, 46, 0.58);
-    border-color: rgba(108, 170, 238, 0.28);
+    background: rgba(11, 26, 46, 0.6);
+    border-color: rgba(108, 170, 238, 0.3);
     box-shadow:
-        0 22px 54px rgba(2, 10, 24, 0.5),
-        inset 0 1px 0 rgba(168, 212, 255, 0.16);
+        0 24px 58px rgba(2, 10, 24, 0.52),
+        inset 0 1px 0 rgba(168, 212, 255, 0.18);
 }
 
 html[data-theme='dark'] .page-hero,
@@ -323,11 +517,20 @@ body.dark-mode .jobsheet-discussion-item,
 body.dark-mode .jobsheet-workspace,
 body.dark-mode .jobsheet-readiness,
 body.dark-mode .ai-boundary {
-    background: rgba(13, 30, 52, 0.66) !important;
-    border-color: rgba(98, 162, 232, 0.3) !important;
+    background: rgba(13, 30, 52, 0.68) !important;
+    border-color: rgba(98, 162, 232, 0.32) !important;
     box-shadow:
         0 16px 38px rgba(2, 10, 24, 0.45),
         inset 0 1px 0 rgba(168, 212, 255, 0.16) !important;
+}
+
+html[data-theme='dark'] .lg-interactive-glass::after,
+body.dark-mode .lg-interactive-glass::after {
+    background: radial-gradient(
+        340px circle at var(--lg-mx) var(--lg-my),
+        rgba(128, 198, 255, 0.16),
+        transparent 62%
+    );
 }
 
 @media print {

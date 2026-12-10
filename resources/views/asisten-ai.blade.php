@@ -177,6 +177,7 @@ Halo! Saya Asisten Akademik Praktik Elektronika Medis. Saya siap membantu Anda m
     </main>
 
     <script src="/js/script.js"></script>
+    <script src="/js/liquid-glass.js" defer></script>
     <script>
         const chatForm = document.querySelector('#ai-chat-form');
         const chatMessage = document.querySelector('#chat-message');

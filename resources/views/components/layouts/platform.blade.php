@@ -27,4 +27,4 @@
 @else
     <a class="header-login" href="{{ route('masuk', [], false) }}">Masuk</a>
 @endauth
-</div></header><main id="main-content" tabindex="-1">{{ $slot }}</main><script src="/js/script.js"></script></body></html>
+</div></header><main id="main-content" tabindex="-1">{{ $slot }}</main><script src="/js/script.js"></script><script src="/js/liquid-glass.js" defer></script></body></html>

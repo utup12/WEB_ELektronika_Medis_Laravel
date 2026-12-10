@@ -476,5 +476,6 @@
         })();
     </script>
     <script src="/js/script.js"></script>
+    <script src="/js/liquid-glass.js" defer></script>
 </body>
 </html>
