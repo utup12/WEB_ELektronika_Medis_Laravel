@@ -241,7 +241,7 @@ if (trainerHeader) {
 
         const processHeartRateValue = (rawValue) => {
             if (!rawValue) return;
-            const view =
+            const value =
                 rawValue instanceof DataView
                     ? rawValue
                     : rawValue.buffer
@@ -252,29 +252,28 @@ if (trainerHeader) {
                         )
                       : null;
 
-            if (!view || view.byteLength < 2) {
+            if (!value || value.byteLength < 2) {
                 return;
             }
 
-            const flags = view.getUint8(0);
+            const flags = value.getUint8(0);
             const isSixteenBit = (flags & 0x01) !== 0;
-            if (isSixteenBit && view.byteLength < 3) {
+            if (isSixteenBit && value.byteLength < 3) {
                 connectMessage.textContent =
                     'Paket BLE tidak lengkap; menunggu pembacaan berikutnya.';
                 return;
             }
             const heartRate = isSixteenBit
-                ? view.getUint16(1, true)
-                : view.getUint8(1);
+                ? value.getUint16(1, true)
+                : value.getUint8(1);
 
             if (heartRate >= minHeartRate && heartRate <= maxHeartRate) {
                 hasReceivedLivePacket = true;
                 setHeartRate(heartRate);
                 heartbeatStatus.textContent = 'BLE LIVE';
                 if (trainerStatus) trainerStatus.textContent = 'BLE DATA';
-                if (trainerHeaderLabel)
-                    trainerHeaderLabel.textContent =
-                        'HEART RATE MONITOR · MODE BLE';
+                // prettier-ignore
+                if (trainerHeaderLabel) trainerHeaderLabel.textContent = 'HEART RATE MONITOR · MODE BLE';
                 connectMessage.textContent =
                     'Data BPM diterima melalui BLE Heart Rate Service. Belum tervalidasi untuk penggunaan klinis.';
             } else {
@@ -326,7 +325,7 @@ if (trainerHeader) {
                 window.clearInterval(simulationInterval);
                 simulationInterval = undefined;
                 hasReceivedLivePacket = false;
-                heartbeatValue.textContent = '--';
+                heartbeatValue.textContent = '—';
                 heartbeatStatus.textContent = 'BLE WAIT';
                 if (trainerHeaderLabel)
                     trainerHeaderLabel.textContent =
