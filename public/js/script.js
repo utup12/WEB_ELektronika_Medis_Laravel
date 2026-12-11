@@ -85,9 +85,6 @@ nav?.querySelectorAll('a.active').forEach((link) => {
 const trainerHeader = document.querySelector('.trainer-screen-top');
 if (trainerHeader) {
     const trainerHeaderLabel = trainerHeader.querySelector('span:nth-child(2)');
-    if (trainerHeaderLabel)
-        trainerHeaderLabel.textContent = 'HEART RATE MONITOR · MODE SIMULASI';
-
     const heartbeatValue = document.querySelector('#heart-rate-value');
     const heartbeatStatus = document.querySelector('#heart-rate-status');
     const pulseWrap = document.querySelector('.heart-pulse-wrap');
@@ -100,6 +97,7 @@ if (trainerHeader) {
         const maxHeartRate = 240;
         let bluetoothDevice;
         let simulationInterval;
+        let hasReceivedLivePacket = false;
 
         const connectButton = document.createElement('button');
         connectButton.className = 'connect-button';
@@ -117,53 +115,31 @@ if (trainerHeader) {
 
         const presetBar = document.createElement('div');
         presetBar.className = 'trainer-preset-bar no-print';
-        const presets = [
-            { label: 'Istirahat (~72 BPM)', bpm: 72 },
-            { label: 'Aktivitas Ringan (~98 BPM)', bpm: 98 },
-            { label: 'Olahraga (~128 BPM)', bpm: 128 },
-        ];
-        presets.forEach((preset, idx) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = `trainer-preset-btn${idx === 0 ? ' is-active' : ''}`;
-            btn.textContent = preset.label;
-            btn.addEventListener('click', () => {
-                baseHeartRate = preset.bpm;
-                presetBar
-                    .querySelectorAll('.trainer-preset-btn')
-                    .forEach((el) => el.classList.remove('is-active'));
-                btn.classList.add('is-active');
-                if (!bluetoothDevice?.gatt?.connected) {
-                    simulateHeartRate();
-                }
-            });
-            presetBar.appendChild(btn);
-        });
-        presetBar.appendChild(fullscreenButton);
 
-        const trainerScreen = document.querySelector('.trainer-screen');
-        fullscreenButton.addEventListener('click', () => {
-            if (!trainerScreen) return;
-            if (!document.fullscreenElement) {
-                trainerScreen.requestFullscreen?.().catch(() => {});
-            } else {
-                document.exitFullscreen?.().catch(() => {});
-            }
-        });
+        const stopSimBtn = document.createElement('button');
+        stopSimBtn.type = 'button';
+        stopSimBtn.className = 'trainer-preset-btn is-active';
+        stopSimBtn.textContent = 'Standby (Belum Tersambung)';
+
+        const presets = [
+            { label: 'Simulasi ~72 BPM', bpm: 72 },
+            { label: 'Simulasi ~98 BPM', bpm: 98 },
+            { label: 'Simulasi ~128 BPM', bpm: 128 },
+        ];
+
+        const setActivePresetButton = (activeBtn) => {
+            presetBar
+                .querySelectorAll('.trainer-preset-btn')
+                .forEach((el) => {
+                    if (el !== fullscreenButton) el.classList.remove('is-active');
+                });
+            activeBtn?.classList.add('is-active');
+        };
 
         const connectMessage = document.createElement('p');
         connectMessage.className = 'connect-message';
         connectMessage.setAttribute('role', 'status');
         connectMessage.setAttribute('aria-live', 'polite');
-        connectMessage.textContent =
-            'Mode simulasi aktif. Pilih preset BPM untuk demo atau hubungkan sensor BLE.';
-
-        const connectRow = document.createElement('div');
-        connectRow.className = 'trainer-connect-row';
-        connectRow.append(connectButton);
-        simulatorPanel.prepend(connectMessage);
-        simulatorPanel.prepend(presetBar);
-        simulatorPanel.prepend(connectRow);
 
         const setHeartRate = (heartRate) => {
             const displayedRate = Math.round(heartRate);
@@ -184,22 +160,135 @@ if (trainerHeader) {
             setHeartRate(targetRate);
         };
 
-        const startSimulation = () => {
+        const setDisconnectedState = (
+            message = 'Belum tersambung. Klik Connect Bluetooth untuk sensor BLE nyata atau pilih tombol Simulasi.',
+        ) => {
             window.clearInterval(simulationInterval);
-            heartbeatStatus.textContent = 'SIM READY';
+            simulationInterval = undefined;
+            heartbeatValue.textContent = '--';
+            heartbeatStatus.textContent = 'BELUM TERSAMBUNG';
             if (trainerHeaderLabel)
-                trainerHeaderLabel.textContent = 'HEART RATE MONITOR · MODE SIMULASI';
+                trainerHeaderLabel.textContent =
+                    'HEART RATE MONITOR · BELUM TERSAMBUNG';
+            if (trainerStatus) trainerStatus.textContent = 'STANDBY';
+            connectButton.textContent = 'Connect Bluetooth';
+            pulseWrap.style.removeProperty('--beat-duration');
+            connectMessage.textContent = message;
+            setActivePresetButton(stopSimBtn);
+        };
+
+        const startSimulation = (bpm = baseHeartRate) => {
+            if (bluetoothDevice?.gatt?.connected) {
+                return;
+            }
+            baseHeartRate = bpm;
+            window.clearInterval(simulationInterval);
+            heartbeatStatus.textContent = 'SIMULASI';
+            if (trainerHeaderLabel)
+                trainerHeaderLabel.textContent =
+                    'HEART RATE MONITOR · MODE SIMULASI';
             if (trainerStatus) trainerStatus.textContent = 'SIMULASI';
             connectButton.textContent = 'Connect Bluetooth';
+            connectMessage.textContent = `Mode simulasi aktif (~${bpm} BPM). Hubungkan sensor BLE kapan saja untuk data nyata.`;
             simulateHeartRate();
             simulationInterval = window.setInterval(simulateHeartRate, 300);
         };
 
+        stopSimBtn.addEventListener('click', () => {
+            if (bluetoothDevice?.gatt?.connected) {
+                connectMessage.textContent =
+                    'Sensor BLE sedang aktif. Klik Disconnect terlebih dahulu jika ingin kembali ke Standby.';
+                return;
+            }
+            setDisconnectedState();
+        });
+        presetBar.appendChild(stopSimBtn);
+
+        presets.forEach((preset) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'trainer-preset-btn';
+            btn.textContent = preset.label;
+            btn.addEventListener('click', () => {
+                if (bluetoothDevice?.gatt?.connected) {
+                    connectMessage.textContent =
+                        'Sensor BLE sedang tersambung; data nyata diprioritaskan.';
+                    return;
+                }
+                setActivePresetButton(btn);
+                startSimulation(preset.bpm);
+            });
+            presetBar.appendChild(btn);
+        });
+        presetBar.appendChild(fullscreenButton);
+
+        const trainerScreen = document.querySelector('.trainer-screen');
+        fullscreenButton.addEventListener('click', () => {
+            if (!trainerScreen) return;
+            if (!document.fullscreenElement) {
+                trainerScreen.requestFullscreen?.().catch(() => {});
+            } else {
+                document.exitFullscreen?.().catch(() => {});
+            }
+        });
+
+        const connectRow = document.createElement('div');
+        connectRow.className = 'trainer-connect-row';
+        connectRow.append(connectButton);
+        simulatorPanel.prepend(connectMessage);
+        simulatorPanel.prepend(presetBar);
+        simulatorPanel.prepend(connectRow);
+
+        const processHeartRateValue = (rawValue) => {
+            if (!rawValue) return;
+            const view =
+                rawValue instanceof DataView
+                    ? rawValue
+                    : rawValue.buffer
+                      ? new DataView(
+                            rawValue.buffer,
+                            rawValue.byteOffset || 0,
+                            rawValue.byteLength,
+                        )
+                      : null;
+
+            if (!view || view.byteLength < 2) {
+                return;
+            }
+
+            const flags = view.getUint8(0);
+            const isSixteenBit = (flags & 0x01) !== 0;
+            if (isSixteenBit && view.byteLength < 3) {
+                connectMessage.textContent =
+                    'Paket BLE tidak lengkap; menunggu pembacaan berikutnya.';
+                return;
+            }
+            const heartRate = isSixteenBit
+                ? view.getUint16(1, true)
+                : view.getUint8(1);
+
+            if (heartRate >= minHeartRate && heartRate <= maxHeartRate) {
+                hasReceivedLivePacket = true;
+                setHeartRate(heartRate);
+                heartbeatStatus.textContent = 'BLE LIVE';
+                if (trainerStatus) trainerStatus.textContent = 'BLE DATA';
+                if (trainerHeaderLabel)
+                    trainerHeaderLabel.textContent =
+                        'HEART RATE MONITOR · MODE BLE';
+                connectMessage.textContent =
+                    'Data BPM diterima melalui BLE Heart Rate Service. Belum tervalidasi untuk penggunaan klinis.';
+            } else {
+                connectMessage.textContent =
+                    'Nilai BPM di luar rentang tampilan; menunggu pembacaan valid.';
+            }
+        };
+
         const handleDisconnect = () => {
             bluetoothDevice = undefined;
-            connectMessage.textContent =
-                'Sensor terputus. Mode simulasi aktif kembali.';
-            startSimulation();
+            hasReceivedLivePacket = false;
+            setDisconnectedState(
+                'Sensor BLE terputus. Klik Connect Bluetooth untuk menyambung ulang.',
+            );
         };
 
         connectButton.addEventListener('click', async () => {
@@ -234,55 +323,46 @@ if (trainerHeader) {
                     'heart_rate_measurement',
                 );
 
-                await measurement.startNotifications();
+                window.clearInterval(simulationInterval);
+                simulationInterval = undefined;
+                hasReceivedLivePacket = false;
+                heartbeatValue.textContent = '--';
+                heartbeatStatus.textContent = 'BLE WAIT';
+                if (trainerHeaderLabel)
+                    trainerHeaderLabel.textContent =
+                        'HEART RATE MONITOR · MENUNGGU BLE';
+                if (trainerStatus) trainerStatus.textContent = 'MENUNGGU DATA';
+
                 bluetoothDevice = selectedDevice;
                 bluetoothDevice.addEventListener(
                     'gattserverdisconnected',
                     handleDisconnect,
                     { once: true },
                 );
+
+                // Attach listener BEFORE starting notifications so early BLE packets are never missed
                 measurement.addEventListener(
                     'characteristicvaluechanged',
                     (event) => {
-                        const value = event.target.value;
-                        if (!value || value.byteLength < 2) {
-                            return;
-                        }
-
-                        const flags = value.getUint8(0);
-                        const isSixteenBit = (flags & 0x01) !== 0;
-                        if (isSixteenBit && value.byteLength < 3) {
-                            connectMessage.textContent =
-                                'Paket BLE tidak lengkap; menunggu pembacaan berikutnya.';
-                            return;
-                        }
-                        const heartRate = isSixteenBit
-                            ? value.getUint16(1, true)
-                            : value.getUint8(1);
-
-                        if (heartRate >= minHeartRate && heartRate <= maxHeartRate) {
-                            setHeartRate(heartRate);
-                            heartbeatStatus.textContent = 'BLE LIVE';
-                            if (trainerStatus) trainerStatus.textContent = 'BLE DATA';
-                            if (trainerHeaderLabel)
-                                trainerHeaderLabel.textContent = 'HEART RATE MONITOR · MODE BLE';
-                            connectMessage.textContent =
-                                'Data BPM diterima melalui BLE Heart Rate Service. Belum tervalidasi untuk penggunaan klinis.';
-                        } else {
-                            connectMessage.textContent =
-                                'Nilai BPM di luar rentang tampilan; data diabaikan.';
-                        }
+                        processHeartRateValue(event.target?.value);
                     },
                 );
 
-                window.clearInterval(simulationInterval);
-                heartbeatValue.textContent = '—';
-                heartbeatStatus.textContent = 'BLE WAIT';
-                if (trainerHeaderLabel)
-                    trainerHeaderLabel.textContent = 'HEART RATE MONITOR · MENUNGGU BLE';
-                if (trainerStatus) trainerStatus.textContent = 'MENUNGGU DATA';
+                await measurement.startNotifications();
+
+                if (measurement.properties?.read && !hasReceivedLivePacket) {
+                    const initialValue = await measurement
+                        .readValue()
+                        .catch(() => null);
+                    if (initialValue) {
+                        processHeartRateValue(initialValue);
+                    }
+                }
+
                 connectButton.textContent = 'Disconnect';
-                connectMessage.textContent = `Terhubung ke ${selectedDevice.name || 'sensor'}. Menunggu data BPM…`;
+                if (!hasReceivedLivePacket) {
+                    connectMessage.textContent = `Terhubung ke ${selectedDevice.name || 'sensor'}. Menunggu data BPM dari smartwatch…`;
+                }
             } catch (error) {
                 const message =
                     error.name === 'NotFoundError'
@@ -295,14 +375,14 @@ if (trainerHeader) {
                     selectedDevice.gatt.disconnect();
                 }
                 bluetoothDevice = undefined;
-                connectMessage.textContent = message;
-                startSimulation();
+                hasReceivedLivePacket = false;
+                setDisconnectedState(message);
             } finally {
                 connectButton.disabled = false;
             }
         });
 
-        startSimulation();
+        setDisconnectedState();
     }
 }
 

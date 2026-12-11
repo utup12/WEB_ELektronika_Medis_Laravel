@@ -212,8 +212,8 @@
                 <div class="trainer-screen">
                     <div class="trainer-screen-top">
                         <span class="trainer-dot"></span>
-                        <span>HEART RATE MONITOR · MODE SIMULASI</span>
-                        <span class="trainer-status">SIMULASI</span>
+                        <span>HEART RATE MONITOR · BELUM TERSAMBUNG</span>
+                        <span class="trainer-status">STANDBY</span>
                     </div>
                     <div class="simulator-panel">
                         <div class="heart-monitor-stage">
@@ -274,11 +274,11 @@
                         <div class="trainer-grid heart-only">
                             <div>
                                 <span>HEART RATE</span>
-                                <strong><span id="heart-rate-value">72</span> <small>bpm</small></strong>
+                                <strong><span id="heart-rate-value">--</span> <small>bpm</small></strong>
                             </div>
                             <div>
                                 <span>STATUS</span>
-                                <strong id="heart-rate-status">SIM <small>READY</small></strong>
+                                <strong id="heart-rate-status">BELUM TERSAMBUNG</strong>
                             </div>
                         </div>
                     </div>
